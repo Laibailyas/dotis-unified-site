@@ -1,0 +1,328 @@
+@font-face{font-family:"DM Sans";src:url("fonts/DMSans_400Regular.ttf") format("truetype");font-style:normal;font-weight:400 500;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("fonts/DMSans_700Bold.ttf") format("truetype");font-style:normal;font-weight:600 700;font-display:swap}
+@font-face{font-family:"Dotis Heading Fallback";src:url("fonts/Oswald_400Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+:root{--font-d:"Anton","Dotis Heading Fallback","Arial Narrow",sans-serif}
+/* Shared dashboard type hierarchy and dialog spacing. */
+
+  
+  body #app .card-head .card-title, body #app .di-proof-page .card-head .card-title, .card-title {
+    font-family: var(--font-d) !important;
+    font-size: 21px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    letter-spacing: normal !important;
+  }
+  .modal-head h2, .dotis-modal > header h2, .dr-dialog h2,
+  .dotis-user-feedback-modal h2, .di-trust-modal h2, .report-title {
+    font-family: var(--font-d) !important;
+    font-size: 27px !important;
+    font-weight: 400 !important;
+    line-height: 1.15 !important;
+    letter-spacing: normal !important;
+  }
+  .report-section-heading h3, .device-consent-head h3, .di-recommend-head h2,
+  .charity-name, .empty-title {
+    font-family: var(--font-d) !important;
+    font-size: 20px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+  }
+  .di-review-queue-main h3, .di-exception-copy h3, .di-flag-card h3, .di-impact-preview h3 {
+    font-family: var(--font-b) !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+  }
+  html body button[data-dotis-close][aria-label] {
+    display: inline-grid !important;
+    place-items: center !important;
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1px solid var(--border-mid) !important;
+    background: var(--surface) !important;
+    color: var(--ink-70) !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  html body button[data-dotis-close][aria-label]:hover { color: var(--flare) !important; }
+  html body button[data-dotis-close][aria-label]::before, html body button[data-dotis-close][aria-label]::after { display: none !important; }
+  html body button[data-dotis-close][aria-label] svg {
+    display: block !important;
+    width: 20px !important;
+    height: 20px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+  }
+.card-head { gap: 10px 16px; flex-wrap: wrap; }
+.card-head .card-tag { font-size: 14px; line-height: 1.35; }
+.modal-head, .dotis-modal > header, .dotis-user-feedback-modal header {
+  gap: 16px;
+  align-items: center;
+}
+.modal-head h2, .dotis-modal > header h2, .dotis-user-feedback-modal h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.modal-body, .dotis-user-feedback-modal-body { font-size: 15px; line-height: 1.55; }
+.modal-body :is(label, dt), .dotis-user-feedback-modal-body :is(label, dt) {
+  font-size: 14px;
+  line-height: 1.45;
+}
+.dr-dialog { width: min(510px, calc(100vw - 32px)); padding: 24px; }
+.dr-dialog .dr-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.dr-dialog .dr-head h2 { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.dr-dialog .dr-body { display: grid; gap: 14px; min-width: 0; }
+.dr-dialog .dr-body > p, .dr-dialog .dr-body .dr-note { margin: 0; }
+.dr-dialog .dr-body p { font-size: 15px; line-height: 1.55; }
+.dr-dialog form { gap: 12px; }
+.dr-dialog label { gap: 7px; font-size: 14px; line-height: 1.4; }
+.dr-dialog input { min-height: 44px; }
+.dr-dialog .dr-actions { justify-content: flex-start; flex-wrap: wrap; gap: 10px; }
+.dr-dialog .dr-body button { justify-self: start; }
+.dr-dialog .dr-body .dr-link { margin-top: 0; }
+.dr-dialog .dr-message:empty { display: none; }
+.dr-dialog .dr-options button { gap: 4px; }
+
+html body .dr-dialog .dr-body {grid-template-columns:minmax(0,1fr);gap:16px}
+html body .dr-dialog .dr-body .dr-actions {display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-start}
+html body .dr-dialog .dr-body .dr-message:not(:empty){margin:0;font-size:14px;font-weight:600;color:var(--ink)}
+html body .dr-dialog .dr-body [data-dr-done]{justify-self:end;margin:0}
+html body .dr-dialog .dr-body .dr-options button {width:100%;justify-self:stretch}
+html body .dr-dialog .dr-body input {min-width:0;max-width:100%}
+html body .dr-dialog .dr-body #dr-new-code {font:500 14px/1.5 var(--font-b)!important;overflow-wrap:anywhere;white-space:normal;padding:12px;border:1px solid var(--border-mid);border-radius:10px;user-select:all;display:block}
+html body .dr-dialog .dr-head h2,html body #modal-root .modal-head h2,html body .dotis-user-feedback-modal header h2,html body .dotis-modal>header h2,html body .di-trust-modal h2,html body .report-heading .report-title {font:400 clamp(23px,3vw,27px)/1.2 var(--font-d)!important;letter-spacing:normal!important;overflow-wrap:anywhere}
+html body #modal-root .modal-body :is(label,small,dt,dd,th,td,.badge,.cell-sub,.di-cell-sub,.di-eyebrow,.di-required-label,figcaption),
+html body [role=dialog] :is(label,small,dt,dd,th,td,.badge,.impact-lbl,.di-eyebrow,.dotis-form-help,.dotis-share-note,.report-kicker),
+html body dialog.dr-dialog :is(label,small,.dr-note) {font:500 14px/1.45 var(--font-b)!important;letter-spacing:normal!important;overflow-wrap:anywhere}
+html body #modal-root .modal-body :is(dd,td,p),html body .dotis-user-feedback-modal-body dd,html body .dotis-modal p {font:400 15px/1.55 var(--font-b)!important}
+html body #app .di-page-head h1 {font:400 clamp(30px,3vw,38px)/1.15 var(--font-d)!important}
+html body #app .di-section-head h2,html body #app .di-recommend-head h2,html body #modal-root .device-consent-head h3,html body .dr-settings-card h3 {font:400 21px/1.25 var(--font-d)!important}
+html body .dotis-user-feedback-modal-body dl>div {grid-template-columns:minmax(100px,34%) minmax(0,1fr);gap:14px;padding:6px 0 12px}
+html body .dotis-user-feedback-modal-body dt {color:var(--ink-70)}
+html body .dotis-user-feedback-modal-body dd {margin:0}
+html body .dotis-user-feedback-modal header>div, .dotis-modal header>div {min-width:0}
+html body .dotis-modal-actions,html body .modal-actions {flex-wrap:wrap;gap:12px}
+html body .dr-dialog button[data-dotis-close] svg,html body #modal-root .modal-head button.modal-close svg {width:22px!important;height:22px!important}
+@media(max-width:520px){
+ .dr-dialog{padding:18px}
+ html body .dotis-user-feedback-modal-body dl>div{grid-template-columns:1fr;gap:4px}
+ html body .dotis-user-feedback-modal {padding:12px}
+ html body .dotis-user-feedback-modal-body,html body .dotis-user-feedback-modal header {padding:16px}
+ html body .dr-dialog .dr-body .dr-actions button {flex:1 1 115px}
+}
+
+#my-submissions,#dotis-profile-submissions-list{padding:0 18px;min-width:0}
+#my-submissions .dotis-submission-row,#dotis-profile-submissions-list .dotis-submission-row{
+ display:grid;width:100%;min-width:0;box-sizing:border-box;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"type status" "name name" "date date";align-items:center;gap:5px 10px;padding:16px 0;background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--border);text-align:left;white-space:normal;cursor:pointer}
+.dotis-submission-row .submission-kind{grid-area:type;font:500 14px/1.4 var(--font-b);color:var(--ink-70)}
+.dotis-submission-row .submission-name{grid-area:name;font:600 16px/1.35 var(--font-b);overflow-wrap:anywhere}
+.dotis-submission-row .submission-date{grid-area:date;font:400 14px/1.45 var(--font-b);color:var(--ink-70);overflow-wrap:anywhere}
+.dotis-submission-row .submission-state{grid-area:status;justify-self:end;padding:4px 9px;border-radius:12px;background:#faf0da;color:#815311;font:500 14px/1.3 var(--font-b);max-width:135px;overflow-wrap:anywhere}
+.dotis-submission-row .submission-state.good{background:#e2f2e8;color:#275d40}
+.dotis-submission-row .submission-state.bad{background:#ffe8e4;color:#a22515}
+#my-submissions button.dotis-submission-row:last-child,#dotis-profile-submissions-list button.dotis-submission-row:last-child{border-bottom:0}
+.dotis-submission-row:hover .submission-name,.dotis-submission-row:focus-visible .submission-name{color:var(--flare);text-decoration:underline;text-underline-offset:3px}
+#dotis-profile-submissions .card-head{flex-wrap:wrap;gap:8px}
+#page-submit .col-stack,#page-profile .col-stack{min-width:0}
+
+/* Overview controls and cards */
+html body .di-global-shortcuts { gap: 10px; padding: 7px 5px 0 0; }
+html body .di-global-shortcut { overflow: visible; }
+html body .di-global-count {
+  top: -9px; right: -6px; min-width: 22px; height: 22px;
+  padding: 0 4px; border: 2px solid var(--paper);
+  font: 700 14px/1 var(--font-b); box-sizing: border-box;
+}
+html body .overview-chart-toolbar { gap: 12px; flex-wrap: wrap; }
+html body .overview-chart-metrics {
+  gap: 4px; padding: 4px; max-width: 100%; overflow-x: auto;
+}
+html body .overview-metric-btn {
+  min-height: 34px; padding: 7px 12px; flex: 0 0 auto;
+}
+html body .overview-chart-range-wrap { margin-left: auto; flex: 0 0 160px; width: 160px; }
+html body .overview-chart-range { min-height: 40px; padding-left: 12px; padding-right: 27px; background-position: right 10px center; }
+@media (min-width: 901px) {
+  html body .overview-cols { align-items: stretch; }
+  html body .overview-cols > .col-stack { height: auto; min-height: 0; }
+  html body .overview-cols > .col-stack:first-child > .overview-chart-card {
+    display: flex; flex: 1 1 auto; flex-direction: column;
+  }
+  html body .overview-chart-card > .card-body {
+    display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0;
+  }
+  html body .overview-chart-card .chart-wrap { flex: 1 1 auto; height: auto !important; min-height: 250px; }
+  html body .overview-chart-card .chart-wrap canvas { position: absolute; inset: 0; }
+}
+@media (max-width: 900px) {
+  html body .overview-chart-range-wrap { margin-left: 0; }
+}
+@media (max-width: 620px) {
+  html body .overview-chart-toolbar { align-items: flex-start; }
+  html body .overview-chart-range-wrap { flex: 0 0 auto; width: 100%; }
+  html body .overview-metric-btn { padding: 7px 10px; }
+}
+
+/* Match icon size to the adjacent action labels. */
+html body .di-card-action { min-height: 36px; gap: 7px; padding: 0 11px; }
+html body .di-card-action svg { width: 19px; height: 19px; flex: 0 0 19px; }
+html body .di-icon-action { width: 36px; height: 36px; min-height: 36px; flex: 0 0 36px; padding: 0; }
+html body button[data-dotis-close][aria-label] svg { width: 22px !important; height: 22px !important; }
+html body .di-modal-close { z-index: 1; }
+
+/* Compact submission rows keep names and status visible at narrow widths. */
+#my-submissions .dotis-submission-row, #dotis-profile-submissions-list .dotis-submission-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "name status" "date date";
+  column-gap: 10px; row-gap: 5px; padding: 13px 0;
+}
+.dotis-submission-row .submission-kind { display: none; }
+.dotis-submission-row .submission-name { align-self: center; }
+.dotis-submission-row .submission-state { align-self: center; max-width: 120px; }
+@media (max-width: 390px) {
+  #my-submissions .dotis-submission-row, #dotis-profile-submissions-list .dotis-submission-row {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "name" "date" "status";
+  }
+  .dotis-submission-row .submission-state { justify-self: start; }
+}
+
+/* Campaign chart labels stay horizontal and can wrap naturally. */
+.campaign-points-chart { display: grid; gap: 18px; min-width: 0; padding: 3px 0; }
+.campaign-chart-row { display: grid; gap: 8px; min-width: 0; }
+.campaign-chart-caption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.campaign-chart-caption > span { font: 600 15px/1.4 var(--font-b); color: var(--ink); overflow-wrap: anywhere; }
+.campaign-chart-caption > strong { font: 500 14px/1.4 var(--font-b); color: var(--ink-70); }
+.campaign-chart-track { height: 9px; border-radius: 8px; background: var(--paper); overflow: hidden; }
+.campaign-chart-track > span { display: block; height: 100%; border-radius: inherit; background: var(--flare); }
+.campaign-chart-row:nth-child(even) .campaign-chart-track > span { background: #9a8060; }
+.campaign-chart-empty { margin: 0; font: 400 15px/1.5 var(--font-b); color: var(--ink-70); }
+
+html body :is(.overview-export-btn,.report-export-btn,.dotis-pdf-export > summary) {
+  min-height: 38px; font: 600 14px/1.4 var(--font-b); letter-spacing: normal;
+}
+
+.overview-chart-fallback {
+  display: flex; flex-direction: column; gap: 10px; padding: 8px 2px 2px;
+  pointer-events: auto; color: var(--ink-70);
+}
+.overview-fallback-plot { position: relative; flex: 1; min-height: 80px; }
+.overview-fallback-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.overview-fallback-plot .fallback-grid { fill: none; stroke: var(--border); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.overview-fallback-plot .fallback-area { fill: rgba(225,38,18,.08); stroke: none; }
+.overview-fallback-plot .fallback-line { fill: none; stroke: var(--flare); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+html body .overview-fallback-point {
+  position: absolute; width: 10px; height: 10px; min-width: 0; min-height: 0;
+  padding: 0; border: 1px solid var(--surface); border-radius: 50%;
+  background: var(--flare); transform: translate(-50%,-50%); cursor: pointer;
+}
+html body .overview-fallback-point:focus-visible { outline: 2px solid var(--flare); outline-offset: 3px; }
+.overview-fallback-ticks { position: relative; height: 22px; flex: 0 0 22px; }
+.overview-fallback-ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; font: 400 14px/1.4 var(--font-b); }
+.overview-fallback-ticks span:first-child { transform: none; }
+.overview-fallback-ticks span:last-child { transform: translateX(-100%); }
+.overview-fallback-bars { display: grid; align-content: center; gap: 18px; height: 100%; overflow: auto; }
+.overview-fallback-bar > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; font: 500 14px/1.4 var(--font-b); }
+.overview-fallback-bar i { display: block; height: 9px; margin-top: 6px; border-radius: 8px; background: var(--paper); overflow: hidden; }
+.overview-fallback-bar b { display: block; height: 100%; border-radius: inherit; background: var(--flare); }
+.overview-chart-card .chart-shell:not(.chart-ready) canvas { visibility: hidden; }
+
+html body .overview-chart-head { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
+html body .overview-chart-head .overview-chart-range-wrap { margin-left: auto; flex: 0 0 160px; width: 160px; }
+html body .overview-chart-head .card-tag[hidden] { display: none; }
+html body .overview-chart-toolbar { margin-bottom: 14px; }
+@media (min-width: 901px) {
+  html body .overview-chart-card .chart-wrap { min-height: 200px; }
+  html body .overview-cols > .col-stack:last-child > .overview-promise-card { flex: 1 0 auto; }
+}
+@media (max-width: 520px) {
+  html body .overview-chart-head .overview-chart-range-wrap { flex: 0 0 145px; width: 145px; }
+}
+
+html body .overview-campaign-summary { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+html body .overview-campaign-total { color: var(--ink-50); }
+html body .overview-spotlight-body, html body .overview-donation-available-row { gap: 8px; }
+html body .dotis-allocation-share { gap: 8px; }
+html body .campaign-page-export-actions { gap: 12px; }
+@media (max-width: 620px) {
+  html body .overview-chart-metrics { flex-wrap: wrap; overflow: visible; width: auto; }
+}
+
+/* Keep the two card actions together at their natural text widths. */
+html body .di-card-actions {
+  display: flex; flex-direction: row !important; flex-wrap: nowrap;
+  align-items: center !important; justify-content: flex-start !important;
+  gap: 6px; min-width: 0;
+}
+html body .di-card-actions .di-card-action {
+  display: inline-flex; flex: 0 0 auto; align-items: center;
+  width: auto; height: 32px; min-height: 32px; padding: 0 7px;
+  gap: 4px; white-space: nowrap; line-height: 1.2;
+}
+html body .di-card-actions .di-card-action svg {
+  width: 15px; height: 15px; flex: 0 0 15px;
+}
+html body .di-card-actions .di-card-action span {
+  white-space: nowrap; overflow: visible; position: static;
+  width: auto; height: auto; margin: 0; padding: 0;
+  clip: auto; border: 0;
+}
+html body #camp-list .camp-item {
+  display: grid; grid-template-columns: 38px minmax(0,1fr) auto;
+  grid-template-areas: "icon info status" "icon actions actions";
+  gap: 8px 12px; align-items: start;
+}
+html body #camp-list .camp-item > .camp-ico { grid-area: icon; }
+html body #camp-list .camp-item > .camp-info { grid-area: info; min-width: 0; }
+html body #camp-list .camp-item > .badge { grid-area: status; }
+html body #camp-list .camp-item > .di-campaign-card-actions {
+  grid-area: actions; margin: 0; justify-self: start;
+}
+html body .camp-overview-item {
+  grid-template-columns: minmax(0,1fr) !important;
+  grid-template-areas: "info" "actions" !important;
+}
+html body .camp-overview-item > .di-campaign-card-actions {
+  justify-content: flex-start !important; gap: 6px !important;
+}
+@media (max-width: 520px) {
+  html body #camp-list .camp-item {
+    grid-template-columns: minmax(0,1fr) auto;
+    grid-template-areas: "info status" "actions actions";
+    gap: 8px;
+  }
+  html body #camp-list .camp-item > .camp-ico { display: none; }
+  html body .charity-body { padding-left: 12px; padding-right: 12px; }
+}
+
+/* Small count badges have room around the digits and clear the icon border. */
+html body .di-global-shortcuts { gap: 12px; padding: 4px 6px 0 0; }
+html body .di-global-count {
+  top: -6px; right: -6px; min-width: 19px; height: 19px;
+  padding: 0 4px; border: 2px solid var(--paper);
+  font: 700 12px/1 var(--font-b); font-variant-numeric: tabular-nums;
+}
+html body .di-card-actions .di-card-action { padding: 0 5px; gap: 4px; }
+html body .di-card-actions .di-card-action svg { width: 14px; height: 14px; flex-basis: 14px; }
+
+/* Keep the required marker attached to each campaign field label. */
+html body #dotis-campaign-form .required-label {
+  display:block!important; color:var(--ink)!important;
+  font:600 14px/1.45 "DM Sans",system-ui,sans-serif!important;
+  letter-spacing:normal!important; overflow:visible!important;
+}
+html body #dotis-campaign-form .required-star {
+  display:inline-block!important; color:var(--flare)!important;
+  font:700 16px/1 "DM Sans",system-ui,sans-serif!important;
+  white-space:nowrap!important; vertical-align:baseline!important;
+  visibility:visible!important; opacity:1!important;
+}

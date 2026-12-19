@@ -1,0 +1,14 @@
+html body :is(.f-label,.sb-status-txt,.sb-section,.sb-badge,.topbar-breadcrumb,.pg-meta,.card-tag,.card-action,.stat-l,.stat-delta,.item-sub,.item-tag,.badge,.impact-lbl,.impact-sub,.bar-pct,.copy-btn,.reveal-row,.fl-label,.kpi-l,.prof-key,.prof-edit,.proof-btn,.proof-desc,.overview-spotlight-unit,.overview-spotlight-kicker,.dotis-form-grid>label,.dotis-form-help,.dotis-file-copy small,.dotis-file-action,.dotis-share-link-label,.dotis-share-note) {
+  font-family:"DM Sans",system-ui,sans-serif!important;font-size:14px!important;letter-spacing:normal!important;line-height:1.45!important
+}
+html body :is(button,input,select,textarea,th,td):not(.sb-link) {font-family:"DM Sans",system-ui,sans-serif!important;font-size:14px!important;letter-spacing:normal!important}
+html body :is(.key-val,.proof-ref,.mono) {font-family:var(--font-b)!important;font-size:14px!important;letter-spacing:normal!important}
+html body .prof-row {gap:16px!important}
+html body .prof-row .prof-val {gap:9px!important}
+html body .required-label {display:block;line-height:1.4}
+html body .required-star {display:inline;color:var(--flare);white-space:nowrap}
+html body #dotis-identifier-recovery section {position:relative;overflow:hidden}
+html body #dotis-identifier-recovery :is(button,section)::before,html body #dotis-identifier-recovery :is(button,section)::after {content:none!important;display:none!important}
+html body #dotis-identifier-recovery .rf {display:none!important}
+html body #dotis-identifier-recovery .btn-flare {box-shadow:none!important}
+html body .dotis-public-actions :is(button,a) {text-transform:none!important}
