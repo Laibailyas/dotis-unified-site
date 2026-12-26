@@ -69,9 +69,10 @@
   function installDonationSearch() {
     const page = document.getElementById('page-history');
     if (!page || document.getElementById('donation-search')) return;
-    const head = page.querySelector('.pg-head');
-    if (!head) return;
-    head.insertAdjacentHTML('afterend', '<div class="dotis-search-control dotis-history-search"><label for="donation-search">Search donations &amp; proof</label><div class="dotis-search-input"><input id="donation-search" type="search" autocomplete="off" aria-controls="history-list req-status-list" placeholder="Reference, charity, or campaign"><button type="button" class="dotis-search-clear" aria-label="Clear donation search" hidden>Clear</button></div></div>');
+    const host = page.querySelector('#history-list');
+    const title = host?.closest('.card')?.querySelector('.card-head .card-title');
+    if (!title) return;
+    title.insertAdjacentHTML('afterend', '<div class="dotis-search-control dotis-donation-search"><div class="dotis-search-input"><svg class="dotis-search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><input id="donation-search" type="search" autocomplete="off" aria-label="Search donations and proof by reference, charity, or campaign" aria-controls="history-list req-status-list" placeholder="Reference, charity, or campaign"><button type="button" class="dotis-search-clear" aria-label="Clear donation search" hidden><span aria-hidden="true">&times;</span></button></div></div>');
     const search = document.getElementById('donation-search');
     const clear = search.parentElement.querySelector('.dotis-search-clear');
     search.addEventListener('input', () => {
