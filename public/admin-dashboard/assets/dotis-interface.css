@@ -1,0 +1,132 @@
+@font-face{font-family:"DM Sans";src:url("fonts/DMSans_400Regular.ttf") format("truetype");font-style:normal;font-weight:400 500;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("fonts/DMSans_700Bold.ttf") format("truetype");font-style:normal;font-weight:600 700;font-display:swap}
+@font-face{font-family:"Dotis Heading Fallback";src:url("fonts/Oswald_400Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+:root{--font-d:"Anton","Dotis Heading Fallback","Arial Narrow",sans-serif}
+/* Shared dashboard type hierarchy and dialog spacing. */
+
+  
+  body #app .card-head .card-title, body #app .di-proof-page .card-head .card-title, .card-title {
+    font-family: var(--font-d) !important;
+    font-size: 21px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    letter-spacing: normal !important;
+  }
+  .modal-head h2, .dotis-modal > header h2, .dr-dialog h2,
+  .dotis-user-feedback-modal h2, .di-trust-modal h2, .report-title {
+    font-family: var(--font-d) !important;
+    font-size: 27px !important;
+    font-weight: 400 !important;
+    line-height: 1.15 !important;
+    letter-spacing: normal !important;
+  }
+  .report-section-heading h3, .device-consent-head h3, .di-recommend-head h2,
+  .charity-name, .empty-title {
+    font-family: var(--font-d) !important;
+    font-size: 20px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+  }
+  .di-review-queue-main h3, .di-exception-copy h3, .di-flag-card h3, .di-impact-preview h3 {
+    font-family: var(--font-b) !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+  }
+  html body button[data-dotis-close][aria-label] {
+    display: inline-grid !important;
+    place-items: center !important;
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1px solid var(--border-mid) !important;
+    background: var(--surface) !important;
+    color: var(--ink-70) !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  html body button[data-dotis-close][aria-label]:hover { color: var(--flare) !important; }
+  html body button[data-dotis-close][aria-label]::before, html body button[data-dotis-close][aria-label]::after { display: none !important; }
+  html body button[data-dotis-close][aria-label] svg {
+    display: block !important;
+    width: 20px !important;
+    height: 20px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+  }
+.card-head { gap: 10px 16px; flex-wrap: wrap; }
+.card-head .card-tag { font-size: 14px; line-height: 1.35; }
+.modal-head, .dotis-modal > header, .dotis-user-feedback-modal header {
+  gap: 16px;
+  align-items: center;
+}
+.modal-head h2, .dotis-modal > header h2, .dotis-user-feedback-modal h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.modal-body, .dotis-user-feedback-modal-body { font-size: 15px; line-height: 1.55; }
+.modal-body :is(label, dt), .dotis-user-feedback-modal-body :is(label, dt) {
+  font-size: 14px;
+  line-height: 1.45;
+}
+.dr-dialog { width: min(510px, calc(100vw - 32px)); padding: 24px; }
+.dr-dialog .dr-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.dr-dialog .dr-head h2 { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.dr-dialog .dr-body { display: grid; gap: 14px; min-width: 0; }
+.dr-dialog .dr-body > p, .dr-dialog .dr-body .dr-note { margin: 0; }
+.dr-dialog .dr-body p { font-size: 15px; line-height: 1.55; }
+.dr-dialog form { gap: 12px; }
+.dr-dialog label { gap: 7px; font-size: 14px; line-height: 1.4; }
+.dr-dialog input { min-height: 44px; }
+.dr-dialog .dr-actions { justify-content: flex-start; flex-wrap: wrap; gap: 10px; }
+.dr-dialog .dr-body button { justify-self: start; }
+.dr-dialog .dr-body .dr-link { margin-top: 0; }
+.dr-dialog .dr-message:empty { display: none; }
+.dr-dialog .dr-options button { gap: 4px; }
+
+html body .dr-dialog .dr-body {grid-template-columns:minmax(0,1fr);gap:16px}
+html body .dr-dialog .dr-body .dr-actions {display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-start}
+html body .dr-dialog .dr-body .dr-message:not(:empty){margin:0;font-size:14px;font-weight:600;color:var(--ink)}
+html body .dr-dialog .dr-body [data-dr-done]{justify-self:end;margin:0}
+html body .dr-dialog .dr-body .dr-options button {width:100%;justify-self:stretch}
+html body .dr-dialog .dr-body input {min-width:0;max-width:100%}
+html body .dr-dialog .dr-body #dr-new-code {font:500 14px/1.5 var(--font-b)!important;overflow-wrap:anywhere;white-space:normal;padding:12px;border:1px solid var(--border-mid);border-radius:10px;user-select:all;display:block}
+html body .dr-dialog .dr-head h2,html body #modal-root .modal-head h2,html body .dotis-user-feedback-modal header h2,html body .dotis-modal>header h2,html body .di-trust-modal h2,html body .report-heading .report-title {font:400 clamp(23px,3vw,27px)/1.2 var(--font-d)!important;letter-spacing:normal!important;overflow-wrap:anywhere}
+html body #modal-root .modal-body :is(label,small,dt,dd,th,td,.badge,.cell-sub,.di-cell-sub,.di-eyebrow,.di-required-label,figcaption),
+html body [role=dialog] :is(label,small,dt,dd,th,td,.badge,.impact-lbl,.di-eyebrow,.dotis-form-help,.dotis-share-note,.report-kicker),
+html body dialog.dr-dialog :is(label,small,.dr-note) {font:500 14px/1.45 var(--font-b)!important;letter-spacing:normal!important;overflow-wrap:anywhere}
+html body #modal-root .modal-body :is(dd,td,p),html body .dotis-user-feedback-modal-body dd,html body .dotis-modal p {font:400 15px/1.55 var(--font-b)!important}
+html body #app .di-page-head h1 {font:400 clamp(30px,3vw,38px)/1.15 var(--font-d)!important}
+html body #app .di-section-head h2,html body #app .di-recommend-head h2,html body #modal-root .device-consent-head h3,html body .dr-settings-card h3 {font:400 21px/1.25 var(--font-d)!important}
+html body .dotis-user-feedback-modal-body dl>div {grid-template-columns:minmax(100px,34%) minmax(0,1fr);gap:14px;padding:6px 0 12px}
+html body .dotis-user-feedback-modal-body dt {color:var(--ink-70)}
+html body .dotis-user-feedback-modal-body dd {margin:0}
+html body .dotis-user-feedback-modal header>div, .dotis-modal header>div {min-width:0}
+html body .dotis-modal-actions,html body .modal-actions {flex-wrap:wrap;gap:12px}
+html body .dr-dialog button[data-dotis-close] svg,html body #modal-root .modal-head button.modal-close svg {width:22px!important;height:22px!important}
+@media(max-width:520px){
+ .dr-dialog{padding:18px}
+ html body .dotis-user-feedback-modal-body dl>div{grid-template-columns:1fr;gap:4px}
+ html body .dotis-user-feedback-modal {padding:12px}
+ html body .dotis-user-feedback-modal-body,html body .dotis-user-feedback-modal header {padding:16px}
+ html body .dr-dialog .dr-body .dr-actions button {flex:1 1 115px}
+}
+
+html body #app button.overview-chart-tab {
+  padding: 0 12px !important; min-height: 42px !important;
+}
+html body #app .overview-chart-tabs { gap: 4px; }
+html body :is(.export-action, .dotis-pdf-export > summary) {
+  font-size: 14px !important; letter-spacing: normal !important;
+}
+@media (max-width: 520px) {
+  html body #app button.overview-chart-tab { padding: 0 9px !important; }
+}

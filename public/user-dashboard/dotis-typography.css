@@ -1,0 +1,7 @@
+/* Only verified standalone IDs and numbers receive the monospace face. */
+@layer dotis-code {
+  [data-dotis-code] {
+    font-family: var(--font-s, ui-monospace, monospace) !important;
+    letter-spacing: normal !important;
+  }
+}

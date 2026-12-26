@@ -1,0 +1,960 @@
+{
+  "D": {
+    "summary": {
+      "totalUsers": 9,
+      "activeUsers": 8,
+      "verifiedCharities": 8,
+      "activeCampaigns": 3,
+      "totalPoints": 1799.6
+    },
+    "users": [
+      {
+        "id": "USR-1042",
+        "name": "Ava Martin",
+        "email": "ava.martin@example.com",
+        "joined": "Oct 12, 2026",
+        "charity": "Animal Rescue PK",
+        "points": 142.8,
+        "devices": 2,
+        "deviceList": [
+          {
+            "name": "iPhone 15 · Safari",
+            "ip": "192.0.2.14",
+            "consentActive": true,
+            "consentGivenAt": "Oct 12, 2026 · 9:14 AM"
+          },
+          {
+            "name": "MacBook Pro · Chrome",
+            "ip": "192.0.2.31",
+            "consentActive": true,
+            "consentGivenAt": "Oct 12, 2026 · 9:16 AM"
+          }
+        ],
+        "status": "Active"
+      },
+      {
+        "id": "USR-1041",
+        "name": "Noah Kim",
+        "email": "noah.kim@example.com",
+        "joined": "Oct 11, 2026",
+        "charity": "Global Food Network",
+        "points": 96.4,
+        "devices": 1,
+        "deviceList": [
+          {
+            "name": "Pixel 9 · Chrome",
+            "ip": "192.0.2.48",
+            "consentActive": true,
+            "consentGivenAt": "Oct 11, 2026 · 11:02 AM"
+          }
+        ],
+        "status": "Active"
+      },
+      {
+        "id": "USR-1038",
+        "name": "Maya Patel",
+        "email": "maya.patel@example.com",
+        "joined": "Oct 10, 2026",
+        "charity": "Hope Bridge",
+        "points": 88.2,
+        "devices": 3,
+        "deviceList": [
+          {
+            "name": "iPhone 15 Pro · Safari",
+            "ip": "192.0.2.67",
+            "consentActive": true,
+            "consentGivenAt": "Oct 10, 2026 · 8:44 AM"
+          },
+          {
+            "name": "MacBook Air · Chrome",
+            "ip": "192.0.2.68",
+            "consentActive": true,
+            "consentGivenAt": "Oct 10, 2026 · 8:46 AM"
+          },
+          {
+            "name": "iPad Air · Safari",
+            "ip": "192.0.2.69",
+            "consentActive": false,
+            "consentGivenAt": "Oct 10, 2026 · 9:03 AM"
+          }
+        ],
+        "status": "Active"
+      },
+      {
+        "id": "USR-1035",
+        "name": "Liam Chen",
+        "email": "liam.chen@example.com",
+        "joined": "Oct 8, 2026",
+        "charity": "Wildlife Corridor",
+        "points": 67.5,
+        "devices": 1,
+        "deviceList": [
+          {
+            "name": "Windows laptop · Edge",
+            "ip": "192.0.2.74",
+            "consentActive": false,
+            "consentGivenAt": null
+          }
+        ],
+        "status": "Active"
+      },
+      {
+        "id": "USR-1029",
+        "name": "Sofia Khan",
+        "email": "sofia.khan@example.com",
+        "joined": "Oct 6, 2026",
+        "charity": "Animal Rescue PK",
+        "points": 54.7,
+        "devices": 2,
+        "deviceList": [
+          {
+            "name": "Galaxy S24 · Chrome",
+            "ip": "192.0.2.83",
+            "consentActive": true,
+            "consentGivenAt": "Oct 6, 2026 · 10:12 AM"
+          },
+          {
+            "name": "Windows PC · Chrome",
+            "ip": "192.0.2.84",
+            "consentActive": true,
+            "consentGivenAt": "Oct 6, 2026 · 10:40 AM"
+          }
+        ],
+        "status": "Active"
+      },
+      {
+        "id": "USR-1025",
+        "name": "Ethan Reed",
+        "email": "ethan.reed@example.com",
+        "joined": "Oct 4, 2026",
+        "charity": "Community Kitchen",
+        "points": 42.1,
+        "devices": 1,
+        "deviceList": [
+          {
+            "name": "iPhone 14 · Safari",
+            "ip": "192.0.2.92",
+            "consentActive": true,
+            "consentGivenAt": "Oct 4, 2026 · 1:38 PM"
+          }
+        ],
+        "status": "Active"
+      },
+      {
+        "id": "USR-1019",
+        "name": "Amara Okafor",
+        "email": "amara.okafor@example.com",
+        "joined": "Sep 28, 2026",
+        "charity": "Desert Wells",
+        "points": 39.8,
+        "devices": 2,
+        "deviceList": [
+          {
+            "name": "Pixel 8 · Chrome",
+            "ip": "192.0.2.103",
+            "consentActive": true,
+            "consentGivenAt": "Sep 28, 2026 · 9:18 AM"
+          },
+          {
+            "name": "MacBook Pro · Safari",
+            "ip": "192.0.2.104",
+            "consentActive": true,
+            "consentGivenAt": "Sep 28, 2026 · 9:21 AM"
+          }
+        ],
+        "status": "Active"
+      },
+      {
+        "id": "USR-1011",
+        "name": "Oliver Smith",
+        "email": "oliver.smith@example.com",
+        "joined": "Sep 21, 2026",
+        "charity": "Clean Plate Initiative",
+        "points": 22.6,
+        "devices": 1,
+        "deviceList": [
+          {
+            "name": "iPad mini · Safari",
+            "ip": "192.0.2.112",
+            "consentActive": false,
+            "consentGivenAt": null
+          }
+        ],
+        "status": "Suspended"
+      }
+    ],
+    "charities": [
+      {
+        "id": "CH-201",
+        "name": "Animal Rescue PK",
+        "cause": "Animal Rescue",
+        "country": "Pakistan",
+        "status": "Verified",
+        "impact": "18,420 pts",
+        "contact": "hello@animalrescue.pk",
+        "website": "animalrescue.pk"
+      },
+      {
+        "id": "CH-198",
+        "name": "Global Food Network",
+        "cause": "Food Aid",
+        "country": "Global",
+        "status": "Verified",
+        "impact": "14,280 pts",
+        "contact": "team@globalfood.org",
+        "website": "globalfood.org"
+      },
+      {
+        "id": "CH-193",
+        "name": "Hope Bridge",
+        "cause": "Poverty Relief",
+        "country": "Kenya",
+        "status": "Verified",
+        "impact": "11,860 pts",
+        "contact": "info@hopebridge.ke",
+        "website": "hopebridge.ke"
+      },
+      {
+        "id": "CH-185",
+        "name": "Wildlife Corridor",
+        "cause": "Animal Rescue",
+        "country": "Tanzania",
+        "status": "Verified",
+        "impact": "8,940 pts",
+        "contact": "hello@wildlifecorridor.org",
+        "website": "wildlifecorridor.org"
+      },
+      {
+        "id": "CH-180",
+        "name": "Community Kitchen",
+        "cause": "Food Aid",
+        "country": "Pakistan",
+        "status": "Verified",
+        "impact": "7,210 pts",
+        "contact": "contact@communitykitchen.pk",
+        "website": "communitykitchen.pk"
+      },
+      {
+        "id": "CS-024",
+        "name": "Green Paws Foundation",
+        "cause": "Animal Rescue",
+        "country": "Germany",
+        "status": "Under review",
+        "impact": "—",
+        "contact": "review@greenpaws.org",
+        "website": "greenpaws.org"
+      },
+      {
+        "id": "CS-023",
+        "name": "RiverAid Collective",
+        "cause": "Disaster Response",
+        "country": "Bangladesh",
+        "status": "Under review",
+        "impact": "—",
+        "contact": "team@riveraid.org",
+        "website": "riveraid.org"
+      },
+      {
+        "id": "CH-174",
+        "name": "Desert Wells",
+        "cause": "Poverty Relief",
+        "country": "Kenya",
+        "status": "Verified",
+        "impact": "5,680 pts",
+        "contact": "info@desertwells.ke",
+        "website": "desertwells.ke"
+      }
+    ],
+    "charitySubmissions": [
+      {
+        "id": "CS-024",
+        "charityId": "CS-024",
+        "name": "Green Paws Foundation",
+        "contact": "Mila Weber · review@greenpaws.org",
+        "cause": "Animal Rescue",
+        "country": "Germany",
+        "submitted": "Oct 14, 2026",
+        "website": "greenpaws.org",
+        "status": "Pending"
+      },
+      {
+        "id": "CS-023",
+        "charityId": "CS-023",
+        "name": "RiverAid Collective",
+        "contact": "Nadia Rahman · team@riveraid.org",
+        "cause": "Disaster Response",
+        "country": "Bangladesh",
+        "submitted": "Oct 13, 2026",
+        "website": "riveraid.org",
+        "status": "Pending"
+      },
+      {
+        "id": "CS-021",
+        "charityId": null,
+        "name": "Bright Steps Trust",
+        "contact": "Aisha Njoroge · hello@brightsteps.ke",
+        "cause": "Poverty Relief",
+        "country": "Kenya",
+        "submitted": "Oct 11, 2026",
+        "website": "brightsteps.ke",
+        "status": "Pending"
+      },
+      {
+        "id": "CS-019",
+        "charityId": null,
+        "name": "Ocean Neighbours",
+        "contact": "Lena Costa · team@oceanneighbours.org",
+        "cause": "Environment",
+        "country": "Portugal",
+        "submitted": "Oct 9, 2026",
+        "website": "oceanneighbours.org",
+        "status": "Approved"
+      }
+    ],
+    "campaigns": [
+      {
+        "id": "CP-082",
+        "name": "Animal Rescue Drive 2026",
+        "charity": "Animal Rescue PK",
+        "status": "Active",
+        "participants": 3,
+        "raised": 36.7,
+        "target": 3000,
+        "start": "Oct 1, 2026"
+      },
+      {
+        "id": "CP-078",
+        "name": "Back to School Kenya",
+        "charity": "Hope Bridge",
+        "status": "Active",
+        "participants": 2,
+        "raised": 17.4,
+        "target": 2500,
+        "start": "Sep 20, 2026"
+      },
+      {
+        "id": "CP-073",
+        "name": "Community Meals This Winter",
+        "charity": "Community Kitchen",
+        "status": "Paused",
+        "participants": 1,
+        "raised": 5.2,
+        "target": 1800,
+        "start": "Sep 8, 2026"
+      },
+      {
+        "id": "CA-018",
+        "name": "Green Paws First Shelter",
+        "charity": "Green Paws Foundation",
+        "status": "Pending",
+        "participants": 0,
+        "raised": 0,
+        "target": 3200,
+        "start": "—"
+      },
+      {
+        "id": "CP-061",
+        "name": "Wildlife Corridor Appeal",
+        "charity": "Wildlife Corridor",
+        "status": "Completed",
+        "participants": 1,
+        "raised": 8.6,
+        "target": 2400,
+        "start": "Aug 1, 2026"
+      }
+    ],
+    "campaignApplications": [
+      {
+        "id": "CA-018",
+        "campaignId": "CA-018",
+        "name": "Green Paws First Shelter",
+        "charity": "Green Paws Foundation",
+        "applicant": "Mila Weber · review@greenpaws.org",
+        "submitted": "Oct 14, 2026",
+        "location": "Berlin, Germany",
+        "website": "greenpaws.org",
+        "social": "instagram.com/greenpaws",
+        "status": "Pending"
+      },
+      {
+        "id": "CA-016",
+        "campaignId": null,
+        "name": "Meals for Every Neighbour",
+        "charity": "Global Food Network",
+        "applicant": "Jonas Meyer · jonas@globalfood.org",
+        "submitted": "Oct 12, 2026",
+        "location": "Hamburg, Germany",
+        "website": "globalfood.org/meals",
+        "social": "instagram.com/globalfood",
+        "status": "Pending"
+      },
+      {
+        "id": "CA-014",
+        "campaignId": null,
+        "name": "Safe Homes After Floods",
+        "charity": "RiverAid Collective",
+        "applicant": "Nadia Rahman · team@riveraid.org",
+        "submitted": "Oct 10, 2026",
+        "location": "Dhaka, Bangladesh",
+        "website": "riveraid.org/safe-homes",
+        "social": "facebook.com/riveraid",
+        "status": "Pending"
+      },
+      {
+        "id": "CA-011",
+        "campaignId": null,
+        "name": "School Kits for Kisumu",
+        "charity": "Hope Bridge",
+        "applicant": "Maya Patel · maya@hopebridge.ke",
+        "submitted": "Oct 6, 2026",
+        "location": "Kisumu, Kenya",
+        "website": "hopebridge.ke/schools",
+        "social": "instagram.com/hopebridge",
+        "status": "Approved"
+      }
+    ],
+    "contributions": [
+      {
+        "ref": "DOT-2026-1084",
+        "user": "Ava Martin",
+        "email": "ava.martin@example.com",
+        "charity": "Animal Rescue PK",
+        "campaign": "Animal Rescue Drive 2026",
+        "points": 14.2,
+        "date": "Oct 15, 2026",
+        "status": "Recorded",
+        "proof": "Receipt_1084.pdf"
+      },
+      {
+        "ref": "DOT-2026-1082",
+        "user": "Noah Kim",
+        "email": "noah.kim@example.com",
+        "charity": "Global Food Network",
+        "campaign": "—",
+        "points": 9.8,
+        "date": "Oct 14, 2026",
+        "status": "Recorded",
+        "proof": "Receipt_1082.pdf"
+      },
+      {
+        "ref": "DOT-2026-1079",
+        "user": "Maya Patel",
+        "email": "maya.patel@example.com",
+        "charity": "Hope Bridge",
+        "campaign": "Back to School Kenya",
+        "points": 11,
+        "date": "Oct 13, 2026",
+        "status": "Awaiting proof",
+        "proof": ""
+      },
+      {
+        "ref": "DOT-2026-1076",
+        "user": "Liam Chen",
+        "email": "liam.chen@example.com",
+        "charity": "Wildlife Corridor",
+        "campaign": "Wildlife Corridor Appeal",
+        "points": 8.6,
+        "date": "Oct 12, 2026",
+        "status": "Recorded",
+        "proof": "Receipt_1076.pdf"
+      },
+      {
+        "ref": "DOT-2026-1072",
+        "user": "Sofia Khan",
+        "email": "sofia.khan@example.com",
+        "charity": "Animal Rescue PK",
+        "campaign": "Animal Rescue Drive 2026",
+        "points": 12.3,
+        "date": "Oct 11, 2026",
+        "status": "Under review",
+        "proof": ""
+      },
+      {
+        "ref": "DOT-2026-1069",
+        "user": "Ethan Reed",
+        "email": "ethan.reed@example.com",
+        "charity": "Community Kitchen",
+        "campaign": "Community Meals This Winter",
+        "points": 5.2,
+        "date": "Oct 10, 2026",
+        "status": "Recorded",
+        "proof": "Receipt_1069.pdf"
+      },
+      {
+        "ref": "DOT-2026-1064",
+        "user": "Amara Okafor",
+        "email": "amara.okafor@example.com",
+        "charity": "Desert Wells",
+        "campaign": "—",
+        "points": 18.5,
+        "date": "Oct 9, 2026",
+        "status": "Recorded",
+        "proof": "Receipt_1064.pdf"
+      },
+      {
+        "ref": "DOT-2026-1061",
+        "user": "Oliver Smith",
+        "email": "oliver.smith@example.com",
+        "charity": "Global Food Network",
+        "campaign": "—",
+        "points": 7.9,
+        "date": "Oct 8, 2026",
+        "status": "Awaiting proof",
+        "proof": ""
+      },
+      {
+        "ref": "DOT-2026-1058",
+        "user": "Ava Martin",
+        "email": "ava.martin@example.com",
+        "charity": "Hope Bridge",
+        "campaign": "Back to School Kenya",
+        "points": 6.4,
+        "date": "Oct 7, 2026",
+        "status": "Recorded",
+        "proof": "Receipt_1058.pdf"
+      },
+      {
+        "ref": "DOT-2026-1054",
+        "user": "Noah Kim",
+        "email": "noah.kim@example.com",
+        "charity": "Animal Rescue PK",
+        "campaign": "Animal Rescue Drive 2026",
+        "points": 10.2,
+        "date": "Oct 6, 2026",
+        "status": "Recorded",
+        "proof": "Receipt_1054.pdf"
+      }
+    ],
+    "proofRequests": [
+      {
+        "id": "PR-041",
+        "ref": "DOT-2026-1079",
+        "user": "Maya Patel",
+        "charity": "Hope Bridge",
+        "requested": "Oct 14, 2026",
+        "status": "Pending"
+      },
+      {
+        "id": "PR-039",
+        "ref": "DOT-2026-1072",
+        "user": "Sofia Khan",
+        "charity": "Animal Rescue PK",
+        "requested": "Oct 13, 2026",
+        "status": "Reviewing"
+      },
+      {
+        "id": "PR-036",
+        "ref": "DOT-2026-1061",
+        "user": "Oliver Smith",
+        "charity": "Global Food Network",
+        "requested": "Oct 12, 2026",
+        "status": "Pending"
+      }
+    ],
+    "categories": [
+      "Animal Rescue",
+      "Food Aid",
+      "Disaster Response",
+      "Poverty Relief",
+      "Environment",
+      "Education"
+    ],
+    "countries": [
+      "Bangladesh",
+      "Germany",
+      "India",
+      "Kenya",
+      "Pakistan",
+      "Portugal",
+      "Tanzania"
+    ]
+  },
+  "POINT_EARNINGS": [
+    {
+      "date": "2026-12-23T19:00:00.000Z",
+      "points": 12.4
+    },
+    {
+      "date": "2026-12-21T19:00:00.000Z",
+      "points": 8.75
+    },
+    {
+      "date": "2026-12-19T19:00:00.000Z",
+      "points": 14.2
+    },
+    {
+      "date": "2026-12-16T19:00:00.000Z",
+      "points": 9.6
+    },
+    {
+      "date": "2026-12-14T19:00:00.000Z",
+      "points": 11.3
+    },
+    {
+      "date": "2026-12-11T19:00:00.000Z",
+      "points": 7.85
+    },
+    {
+      "date": "2026-12-08T19:00:00.000Z",
+      "points": 13.1
+    },
+    {
+      "date": "2026-12-05T19:00:00.000Z",
+      "points": 10.45
+    },
+    {
+      "date": "2026-12-02T19:00:00.000Z",
+      "points": 15.2
+    },
+    {
+      "date": "2026-11-29T19:00:00.000Z",
+      "points": 9.9
+    },
+    {
+      "date": "2026-11-26T19:00:00.000Z",
+      "points": 6.8
+    },
+    {
+      "date": "2026-11-23T19:00:00.000Z",
+      "points": 12.5
+    },
+    {
+      "date": "2026-11-20T19:00:00.000Z",
+      "points": 10.15
+    },
+    {
+      "date": "2026-11-17T19:00:00.000Z",
+      "points": 8.4
+    },
+    {
+      "date": "2026-11-14T19:00:00.000Z",
+      "points": 13.6
+    },
+    {
+      "date": "2026-11-11T19:00:00.000Z",
+      "points": 9.25
+    },
+    {
+      "date": "2026-11-08T19:00:00.000Z",
+      "points": 11.8
+    },
+    {
+      "date": "2026-11-05T19:00:00.000Z",
+      "points": 7.7
+    },
+    {
+      "date": "2026-11-02T19:00:00.000Z",
+      "points": 14.3
+    },
+    {
+      "date": "2026-10-30T19:00:00.000Z",
+      "points": 8.95
+    }
+  ],
+  "DONATIONS": [
+    {
+      "name": "Animal Rescue PK",
+      "date": "Oct 10, 2026",
+      "points": 14.2,
+      "status": "Completed",
+      "ref": "DON-2026-0041",
+      "proof": true,
+      "cause": "Animal Rescue"
+    },
+    {
+      "name": "Global Food Network",
+      "date": "Sep 28, 2026",
+      "points": 9.8,
+      "status": "Completed",
+      "ref": "DON-2026-0038",
+      "proof": true,
+      "cause": "Food Aid"
+    },
+    {
+      "name": "Flood Relief Fund",
+      "date": "Sep 14, 2026",
+      "points": 6.4,
+      "status": "Completed",
+      "ref": "DON-2026-0035",
+      "proof": false,
+      "cause": "Disaster Response"
+    },
+    {
+      "name": "Hope Bridge",
+      "date": "Aug 30, 2026",
+      "points": 11,
+      "status": "Completed",
+      "ref": "DON-2026-0031",
+      "proof": true,
+      "cause": "Poverty Relief"
+    },
+    {
+      "name": "Wildlife Corridor",
+      "date": "Aug 12, 2026",
+      "points": 8.6,
+      "status": "Completed",
+      "ref": "DON-2026-0028",
+      "proof": true,
+      "cause": "Animal Rescue"
+    },
+    {
+      "name": "Community Kitchen",
+      "date": "Jul 28, 2026",
+      "points": 5.2,
+      "status": "Completed",
+      "ref": "DON-2026-0024",
+      "proof": false,
+      "cause": "Food Aid"
+    },
+    {
+      "name": "Desert Wells",
+      "date": "Jul 10, 2026",
+      "points": 18.5,
+      "status": "Completed",
+      "ref": "DON-2026-0020",
+      "proof": true,
+      "cause": "Poverty Relief"
+    },
+    {
+      "name": "Animal Rescue PK",
+      "date": "Jun 22, 2026",
+      "points": 12.3,
+      "status": "Completed",
+      "ref": "DON-2026-0017",
+      "proof": true,
+      "cause": "Animal Rescue"
+    },
+    {
+      "name": "Global Food Network",
+      "date": "Jun 5, 2026",
+      "points": 7.9,
+      "status": "Completed",
+      "ref": "DON-2026-0014",
+      "proof": true,
+      "cause": "Food Aid"
+    },
+    {
+      "name": "Flood Relief Fund",
+      "date": "May 18, 2026",
+      "points": 22,
+      "status": "Completed",
+      "ref": "DON-2026-0011",
+      "proof": true,
+      "proofDemo": true,
+      "proofFile": "assets/dotis-demo-proof-DON-2026-0011.pdf",
+      "cause": "Disaster Response"
+    }
+  ],
+  "CHARITIES": [
+    {
+      "name": "Animal Rescue PK",
+      "cause": "Animal Rescue",
+      "desc": "Rescuing and rehabilitating animals across Pakistan since 2019.",
+      "loc": "Pakistan",
+      "verified": true,
+      "website": "",
+      "bg": "#FEF3C7",
+      "tc": "#92621a"
+    },
+    {
+      "name": "Global Food Network",
+      "cause": "Food Aid",
+      "desc": "Fighting food insecurity with community kitchens in 12 countries.",
+      "loc": "Global",
+      "verified": true,
+      "website": "",
+      "bg": "#DCFCE7",
+      "tc": "#1a6b38"
+    },
+    {
+      "name": "Flood Relief Fund",
+      "cause": "Disaster Response",
+      "desc": "Rapid response shelter and medicine to flood-affected communities.",
+      "loc": "Bangladesh",
+      "verified": false,
+      "website": "",
+      "bg": "#DBEAFE",
+      "tc": "#1a4a8a"
+    },
+    {
+      "name": "Hope Bridge",
+      "cause": "Poverty Relief",
+      "desc": "Micro-grants and skills training to break generational poverty.",
+      "loc": "Kenya",
+      "verified": true,
+      "website": "",
+      "bg": "#FEE2E2",
+      "tc": "#8a1a1a"
+    },
+    {
+      "name": "Wildlife Corridor",
+      "cause": "Animal Rescue",
+      "desc": "Protecting migration routes for endangered species in East Africa.",
+      "loc": "Tanzania",
+      "verified": true,
+      "website": "",
+      "bg": "#FEF3C7",
+      "tc": "#92621a"
+    },
+    {
+      "name": "Clean Plate Initiative",
+      "cause": "Food Aid",
+      "desc": "Zero-waste meal distribution using restaurant surplus food.",
+      "loc": "India",
+      "verified": true,
+      "website": "",
+      "bg": "#DCFCE7",
+      "tc": "#1a6b38"
+    }
+  ],
+  "CAMPAIGNS": [
+    {
+      "name": "Animal Rescue Drive 2026",
+      "charity": "Animal Rescue PK",
+      "status": "approved",
+      "participants": 3,
+      "pointsRaised": 36.7,
+      "pointsTarget": 3000,
+      "clicks": 109,
+      "slug": "animal-rescue-drive-2026",
+      "website": "animalrescue.pk",
+      "city": "Islamabad",
+      "country": "Pakistan",
+      "description": "Help this campaign reach its 3,000-point goal and support Animal Rescue PK’s work rescuing and rehabilitating animals across Pakistan.",
+      "coverImage": "/assets/animal-rescue-cover.webp"
+    },
+    {
+      "name": "Back to School Kenya",
+      "charity": "Hope Bridge",
+      "status": "approved",
+      "participants": 2,
+      "pointsRaised": 17.4,
+      "pointsTarget": 2500,
+      "clicks": 76,
+      "slug": "back-to-school-kenya",
+      "website": "hopebridge.ke",
+      "city": "Nairobi",
+      "country": "Kenya",
+      "description": "Help Back to School Kenya reach its 2,500-point goal and support Hope Bridge’s work through micro-grants and skills training.",
+      "coverImage": "/assets/school-kits-cover.webp"
+    },
+    {
+      "id": "CA-015",
+      "name": "Flood Response Appeal",
+      "charity": "Flood Relief Fund",
+      "status": "pending",
+      "participants": 0,
+      "pointsRaised": 0,
+      "pointsTarget": 5000,
+      "slug": "flood-response-appeal",
+      "city": "Dhaka",
+      "country": "Bangladesh",
+      "description": "Support rapid-response shelter and medicine for flood-affected communities through Flood Relief Fund.",
+      "coverImage": "/assets/flood-relief-cover.webp"
+    }
+  ],
+  "PROOF_REQS": [
+    {
+      "ref": "DON-2026-0035",
+      "name": "Flood Relief Fund",
+      "status": "pending",
+      "date": "Oct 12, 2026"
+    },
+    {
+      "ref": "DON-2026-0024",
+      "name": "Community Kitchen",
+      "status": "reviewing",
+      "date": "Oct 8, 2026"
+    }
+  ],
+  "ACTIVITY": [
+    {
+      "text": "14.20 Dotis Points earned for Animal Rescue PK",
+      "time": "2 hours ago",
+      "type": "donation"
+    },
+    {
+      "text": "Proof verified for DON-2026-0041",
+      "time": "3 hours ago",
+      "type": "campaign"
+    },
+    {
+      "text": "Bandwidth sharing resumed after scheduled pause",
+      "time": "Oct 9, 2026",
+      "type": "bw"
+    },
+    {
+      "text": "Device \"MacBook Pro\" reconnected",
+      "time": "Oct 9, 2026",
+      "type": "device"
+    },
+    {
+      "text": "Current charity set to Animal Rescue PK",
+      "time": "Oct 7, 2026",
+      "type": "cause"
+    },
+    {
+      "text": "Campaign \"Animal Rescue Drive 2026\" approved",
+      "time": "Sep 30, 2026",
+      "type": "campaign"
+    },
+    {
+      "text": "9.80 Dotis Points earned for Global Food Network",
+      "time": "Sep 28, 2026",
+      "type": "donation"
+    },
+    {
+      "text": "Campaign link received 42 clicks this week",
+      "time": "Sep 27, 2026",
+      "type": "campaign"
+    },
+    {
+      "text": "New device \"iPhone 15\" connected",
+      "time": "Sep 25, 2026",
+      "type": "device"
+    },
+    {
+      "text": "Bandwidth milestone: 2 TB shared lifetime",
+      "time": "Sep 22, 2026",
+      "type": "bw"
+    },
+    {
+      "text": "Proof verified for DON-2026-0031 (Hope Bridge)",
+      "time": "Sep 18, 2026",
+      "type": "campaign"
+    },
+    {
+      "text": "6.40 Dotis Points earned for Flood Relief Fund",
+      "time": "Sep 14, 2026",
+      "type": "donation"
+    },
+    {
+      "text": "Charity submission \"Green Paws\" under review",
+      "time": "Sep 10, 2026",
+      "type": "cause"
+    },
+    {
+      "text": "Monthly report: 82 GB avg daily bandwidth shared",
+      "time": "Sep 1, 2026",
+      "type": "bw"
+    }
+  ],
+  "MY_SUBS": [
+    {
+      "name": "Green Paws Foundation",
+      "country": "Germany",
+      "cause": "Animal Rescue",
+      "website": "greenpaws.org",
+      "date": "Oct 1, 2026",
+      "status": "pending"
+    },
+    {
+      "name": "Desert Wells",
+      "country": "Kenya",
+      "cause": "Poverty Relief",
+      "website": "desertwells.ke",
+      "date": "Aug 14, 2026",
+      "status": "approved"
+    }
+  ]
+}

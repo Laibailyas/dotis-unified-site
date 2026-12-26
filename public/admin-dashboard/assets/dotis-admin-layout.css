@@ -1,0 +1,360 @@
+/* Explicit colors keep controls legible across browser versions. */
+body { --admin-text:#191511; --admin-muted:#625b52; --admin-surface:#f9f6f0; --admin-border:#d8d1c7; --admin-accent:#c92312; }
+body.dark-mode { --admin-text:#f4f0e9; --admin-muted:#bdb5ab; --admin-surface:#211d19; --admin-border:#49423b; --admin-accent:#ff604e; }
+/* Admin layout and controls */
+html body #app .page-content { min-width:0; }
+html body #app .sidebar .nav-link {
+  display:flex!important; align-items:center!important; gap:9px!important;
+  width:100%!important; min-width:0!important; padding:10px 12px!important;
+  white-space:nowrap!important; box-sizing:border-box!important;
+}
+html body #app .sidebar .nav-link svg { flex:0 0 18px; width:18px; height:18px; }
+html body #app .sidebar .nav-text { flex:1 1 auto; min-width:0; white-space:nowrap; font-size:14px; }
+html body #app .sidebar .nav-badge {
+  flex:0 0 auto!important; margin:0 0 0 auto!important; min-width:22px;
+  padding:3px 6px; text-align:center; line-height:1.2; box-sizing:border-box;
+}
+html body #app .admin-mini-bottom { gap:10px!important; padding:14px!important; min-height:70px!important; }
+html body #app .admin-mini-bottom .avatar { flex:0 0 38px; width:38px; height:38px; }
+html body #app .admin-mini-bottom .admin-meta { min-width:0; }
+html body #app .admin-mini-bottom .admin-email,
+html body #app .admin-mini-bottom .admin-name { white-space:nowrap!important; font-size:14px!important; }
+html body #app .admin-mini-bottom .admin-presence { margin-left:auto; }
+
+html body #app .review-analytics { margin:18px 0 0!important; gap:12px!important; }
+html body #app .review-analytics-grid {
+  display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:start!important; gap:12px!important;
+}
+.review-analytics-column { display:flex; flex-direction:column; gap:12px; min-width:0; }
+html body #app .review-analytics-card {
+  display:block; min-width:0; height:auto!important; padding:16px!important; border-radius:16px!important;
+}
+html body #app .review-analytics-card h2 { font-size:22px!important; margin:0!important; }
+html body #app .review-analytics-card p { margin:5px 0 0!important; }
+html body #app .review-payout-card { grid-column:1/-1; }
+.review-donut-layout { display:flex; align-items:center; flex-wrap:wrap; gap:14px; margin-top:12px; }
+.review-donut { width:118px; height:118px; border-radius:50%; display:grid; place-items:center; flex:0 0 118px; }
+.review-donut>span { width:76px; height:76px; border-radius:50%; background:var(--admin-surface); display:grid; place-content:center; text-align:center; }
+.review-donut strong { font:600 17px/1.2 var(--font-b); }
+.review-donut small { font:400 14px/1.3 var(--font-b); color:var(--admin-muted); }
+.review-donut-legend { flex:1 1 150px; display:grid; gap:7px; min-width:0; }
+.review-donut-legend>div { display:grid; grid-template-columns:8px minmax(0,1fr) auto; align-items:baseline; gap:7px; font:400 14px/1.4 var(--font-b); }
+.review-donut-legend i { width:8px; height:8px; border-radius:50%; }
+.review-donut-legend strong,.review-ranked-list strong { font-weight:600; white-space:nowrap; }
+.review-ranked-list { display:grid; margin-top:8px; }
+.review-ranked-list>div { display:grid; grid-template-columns:24px minmax(0,1fr) auto; align-items:center; gap:9px; padding:7px 0; border-bottom:1px solid var(--admin-border); font:400 14px/1.4 var(--font-b); }
+.review-ranked-list>div:last-child { border:0; }
+.review-rank { color:var(--admin-muted); font-variant-numeric:tabular-nums; }
+html body #app .review-analytics-list { gap:10px!important; margin-top:12px!important; }
+html body #app .review-analytics-table { margin-top:10px; overflow-x:auto; }
+html body #app .review-analytics-table table { table-layout:auto!important; width:100%!important; }
+html body #app .review-analytics-table td,
+html body #app .review-analytics-table th { width:auto!important; white-space:normal!important; padding:8px 5px!important; overflow-wrap:normal!important; }
+@media(max-width:850px) {
+  html body #app .review-analytics-grid { grid-template-columns:minmax(0,1fr)!important; }
+  html body #app .review-payout-card { grid-column:auto; }
+}
+
+/* Keep records as native tables at every screen size. Scroll stays inside the card. */
+html body #app .table-card { min-width:0!important; max-width:100%!important; }
+html body #app .table-card .table-scroll {
+  display:block!important; width:100%!important; max-width:100%!important; padding:0!important;
+  overflow-x:auto!important; overflow-y:hidden!important; scrollbar-width:thin!important;
+  scrollbar-color:var(--admin-border) transparent; overscroll-behavior-x:contain;
+}
+html body #app .table-card .table-scroll::-webkit-scrollbar { display:block!important; height:6px!important; }
+html body #app .table-card .table-scroll::-webkit-scrollbar-thumb { background:var(--admin-border); border-radius:8px; }
+html body #app .table-card .table-scroll table {
+  display:table!important; width:100%!important; min-width:760px!important; max-width:none!important;
+  table-layout:auto!important; border-collapse:collapse!important; white-space:nowrap!important;
+}
+html body #app .table-card[data-table-kind="users"] table { min-width:0!important; }
+html body #app .table-card[data-table-kind="campaignApps"] table,
+html body #app .table-card[data-table-kind="charityReviews"] table,
+html body #app .table-card[data-table-kind="contributions"] table { min-width:0!important; }
+html body #app .table-card.is-narrow-users table { min-width:740px!important; }
+html body #app .table-card.is-narrow-users th:nth-child(1),
+html body #app .table-card.is-narrow-users td:nth-child(1),
+html body #app .table-card.is-narrow-users th:nth-child(2),
+html body #app .table-card.is-narrow-users td:nth-child(2) { display:none!important; }
+html body #app .table-card .table-scroll thead { display:table-header-group!important; }
+html body #app .table-card .table-scroll tbody { display:table-row-group!important; }
+html body #app .table-card .table-scroll tr {
+  display:table-row!important; padding:0!important; margin:0!important;
+  border-radius:0!important; background:transparent!important;
+}
+html body #app .table-card .table-scroll tr[hidden] { display:none!important; }
+html body #app .table-card .table-scroll th,
+html body #app .table-card .table-scroll td {
+  display:table-cell!important; width:auto!important; min-width:0!important; max-width:none!important;
+  padding:11px 8px!important; text-align:left!important; vertical-align:middle!important;
+  white-space:nowrap!important; word-break:normal!important; overflow-wrap:normal!important;
+  font-size:14px!important; line-height:1.4!important;
+}
+html body #app .table-card .table-scroll td::before { content:none!important; display:none!important; }
+html body #app .table-card .table-scroll td[colspan] { text-align:center!important; }
+html body #app .table-card .table-scroll .table-short-value,
+html body #app .table-card .table-scroll .di-admin-external {
+  display:inline-block!important; max-width:195px!important; overflow:hidden!important;
+  text-overflow:ellipsis!important; white-space:nowrap!important; vertical-align:middle;
+}
+html body #app .table-card .table-scroll .di-compact-user,
+html body #app .table-card .table-scroll .di-compact-user small,
+html body #app .table-card .table-scroll .di-cell-sub {
+  min-width:0!important; max-width:210px!important; white-space:nowrap!important;
+  overflow:hidden!important; text-overflow:ellipsis!important; overflow-wrap:normal!important;
+}
+html body #app .table-card .table-scroll .di-compact-user small,
+html body #app .table-card .table-scroll .di-cell-sub { display:block!important; }
+html body #app .table-card .table-scroll .badge,
+html body #app .table-card .table-scroll .di-user-state-dot { white-space:nowrap!important; flex-shrink:0!important; }
+html body #app .table-card .table-scroll .td-actions,
+html body #app .table-card .table-scroll .di-compact-actions {
+  display:flex!important; flex-flow:row nowrap!important; align-items:center!important;
+  gap:5px!important; width:max-content!important; min-width:max-content!important;
+}
+html body #app .table-card .table-scroll .action-icon {
+  width:34px!important; height:34px!important; min-width:34px!important; min-height:34px!important;
+  padding:0!important; flex:0 0 34px!important;
+}
+html body #app .table-card .table-scroll .action-icon svg { width:17px!important; height:17px!important; }
+html body #app .table-card .table-scroll select { width:auto!important; min-width:90px!important; max-width:none!important; }
+
+/* Dialog fields and recovery actions */
+html body #modal-root .modal-body textarea,
+html body #modal-root .modal textarea {
+  display:block!important; width:100%!important; max-width:100%!important; min-width:0!important;
+  min-height:96px!important; box-sizing:border-box!important; padding:11px 13px!important;
+  border:1px solid var(--admin-border)!important; border-radius:10px!important;
+  background:var(--admin-surface)!important; color:var(--admin-text)!important;
+  font:400 15px/1.5 var(--font-b)!important; resize:vertical!important;
+}
+html body #modal-root .modal textarea:focus { outline:2px solid var(--admin-accent)!important; outline-offset:1px; }
+html body dialog.dr-dialog .dr-options { display:grid; gap:8px; }
+html body dialog.dr-dialog .dr-options button {
+  display:block!important; position:static!important; width:100%!important; min-height:0!important;
+  padding:10px 0!important; border:0!important; border-radius:0!important;
+  background:transparent!important; background-image:none!important; color:var(--admin-text)!important; text-align:left!important;
+  box-shadow:none!important; transform:none!important; cursor:pointer;
+}
+html body dialog.dr-dialog .dr-options button svg { display:none!important; }
+html body dialog.dr-dialog .dr-options button strong, html body dialog.dr-dialog .dr-options button small { display:block!important; }
+html body dialog.dr-dialog .dr-options button strong { color:var(--admin-text)!important; font:600 16px/1.4 var(--font-b)!important; }
+html body dialog.dr-dialog .dr-options button small { color:var(--admin-muted)!important; font:400 14px/1.4 var(--font-b)!important; margin-top:3px; }
+html body dialog.dr-dialog .dr-options button:hover strong,
+html body dialog.dr-dialog .dr-options button:focus-visible strong {
+  color:var(--admin-accent)!important; text-decoration:underline!important; text-underline-offset:3px;
+}
+html body dialog.dr-dialog button::before,
+html body dialog.dr-dialog button::after { display:none!important; content:none!important; }
+html body dialog.dr-dialog .dr-close {
+  background:transparent!important; color:var(--admin-muted)!important; border:1px solid var(--admin-border)!important;
+  border-radius:50%!important; width:36px!important; height:36px!important; min-width:36px!important;
+  box-shadow:none!important; transform:none!important;
+}
+html body dialog.dr-dialog .dr-close:hover { color:var(--admin-accent)!important; }
+.admin-required-star { display:inline; color:var(--admin-accent); white-space:nowrap; font-weight:700; }
+html body #modal-root #edit-form .form-field { min-width:0; }
+html body #modal-root #edit-form .form-field label { line-height:1.4; }
+
+/* Explicit dialog surfaces and text also cover browsers without OKLCH support. */
+html body dialog.dr-dialog {
+  background:var(--admin-surface)!important; color:var(--admin-text)!important;
+  border-color:var(--admin-border)!important;
+}
+html body dialog.dr-dialog h2,
+html body dialog.dr-dialog .dr-options button,
+html body dialog.dr-dialog .dr-options button strong { color:var(--admin-text)!important; }
+html body dialog.dr-dialog p,
+html body dialog.dr-dialog .dr-options button small { color:var(--admin-muted)!important; }
+html body dialog.dr-dialog .dr-options button {
+  transition:none!important; animation:none!important;
+}
+html body dialog.dr-dialog input {
+  background:var(--admin-surface)!important; color:var(--admin-text)!important;
+  border-color:var(--admin-border)!important;
+}
+
+/* Secondary fields remain available in the record detail view. */
+html body #app .table-card.is-narrow-records .secondary-column {
+  display:none!important;
+}
+html body #app .table-card.is-narrow-records .table-scroll table { min-width:0!important; }
+html body #app .table-card.is-phone-users .phone-secondary-column { display:none!important; }
+
+/* On phones, show records as labelled cards so the actions remain reachable. */
+html body #app .table-card.is-phone-records .table-scroll table,
+html body #app .table-card.is-phone-records .table-scroll tbody { display:block!important; width:100%!important; }
+html body #app .table-card.is-phone-records .table-scroll thead { display:none!important; }
+html body #app .table-card.is-phone-records .table-scroll tbody tr {
+  display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 14px;
+  padding:14px!important; border-bottom:1px solid var(--admin-border)!important;
+}
+html body #app .table-card.is-phone-records .table-scroll tbody tr[hidden] { display:none!important; }
+html body #app .table-card.is-phone-records .table-scroll td {
+  display:block!important; padding:0!important; min-width:0!important;
+  white-space:normal!important; overflow-wrap:break-word!important;
+}
+html body #app .table-card.is-phone-records .table-scroll td[data-cell-label]::before {
+  display:block!important; content:attr(data-cell-label)!important;
+  color:var(--admin-muted); font:500 13px/1.35 var(--font-b); margin-bottom:3px;
+}
+html body #app .table-card.is-phone-records .table-scroll td.mobile-primary-cell,
+html body #app .table-card.is-phone-records .table-scroll td.mobile-action-cell,
+html body #app .table-card.is-phone-records .table-scroll td[colspan] { grid-column:1/-1; }
+html body #app .table-card.is-phone-records .table-scroll td.mobile-primary-cell::before,
+html body #app .table-card.is-phone-records .table-scroll td.mobile-action-cell::before { display:none!important; content:none!important; }
+html body #app .table-card.is-phone-records .table-scroll td.secondary-column,
+html body #app .table-card.is-phone-records .table-scroll td.phone-secondary-column { display:none!important; }
+html body #app .table-card.is-phone-records .table-scroll .table-short-value,
+html body #app .table-card.is-phone-records .table-scroll .di-admin-external,
+html body #app .table-card.is-phone-records .table-scroll .di-cell-sub,
+html body #app .table-card.is-phone-records .table-scroll .di-compact-user small { max-width:100%!important; }
+html body dialog.dr-dialog .dr-close {
+  color:var(--admin-muted)!important; transition:none!important; animation:none!important;
+  -webkit-text-fill-color:var(--admin-muted)!important;
+}
+html body dialog.dr-dialog .dr-close:hover { -webkit-text-fill-color:var(--admin-accent)!important; }
+html body #app .table-card.is-extra-narrow .extra-narrow-column { display:none!important; }
+
+html body #app .di-contribution-filters { min-width:0; }
+@media(max-width:1350px) {
+  html body #app .di-contribution-filters { grid-template-columns:repeat(3,minmax(0,1fr))!important; }
+}
+@media(max-width:900px) {
+  html body #app .di-contribution-filters { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+}
+@media(max-width:560px) {
+  html body #app .di-contribution-filters { grid-template-columns:minmax(0,1fr)!important; }
+}
+
+#admin-recovery button { box-shadow:none!important; transform:none!important; animation:none!important; transition:none!important; }
+#admin-recovery button.dr-primary { background:#ce2412!important; color:white!important; padding:11px 18px!important; border:0!important; border-radius:10px!important; }
+#admin-recovery button.dr-primary:hover { background:#ac1c0c!important; }
+#admin-recovery button.dr-link, #admin-recovery button.dr-secondary, #admin-recovery button.dr-close, #admin-recovery .dr-options button {
+ background:transparent!important; color:var(--admin-text)!important; border:0!important;
+}
+#admin-recovery button.dr-link, #admin-recovery button.dr-secondary { padding:6px 0!important; }
+#admin-recovery .dr-link:hover, #admin-recovery .dr-secondary:hover, #admin-recovery .dr-options button:hover strong { text-decoration:underline!important; color:var(--admin-accent)!important; }
+#admin-recovery button.dr-close svg { stroke:currentColor!important; color:var(--admin-text)!important; }
+#admin-recovery button::before,#admin-recovery button::after { content:none!important; display:none!important; }
+
+html body #app .table-scroll .pinned-action {
+ position:sticky!important; right:0!important; z-index:2; background:#fff!important;
+ box-shadow:-1px 0 #dedad4,-6px 0 10px -8px #18140e66;
+}
+html body #app .table-scroll th.pinned-action { z-index:3; background:#f8f8f8!important; }
+html body.dark-mode #app .table-scroll .pinned-action { background:#25211e!important; box-shadow:-1px 0 #48413a; }
+html body #app .is-phone-records .table-scroll .pinned-action { position:static!important; background:transparent!important; box-shadow:none!important; }
+@media(min-width:851px) {
+ html body #app .review-analytics-grid { align-items:stretch!important; }
+ html body #app .review-analytics-column>.review-analytics-card:first-child { display:flex!important; flex-direction:column; flex:1 0 auto; }
+ html body #app .review-analytics-column .review-analytics-list { flex:1; display:flex!important; flex-direction:column; justify-content:space-evenly; }
+ html body #app .review-donut-layout { flex:1; }
+ html body #app .review-donut { width:clamp(120px,12vw,185px); height:clamp(120px,12vw,185px); flex-basis:clamp(120px,12vw,185px); }
+ html body #app .review-donut>span { width:68%; height:68%; }
+}
+html body #app .table-scroll .secondary-command.action-icon { display:none!important; }
+html body #app .table-scroll button.more-record { width:34px!important; height:34px!important; min-height:34px!important; font:600 14px var(--font-b)!important; color:var(--admin-text)!important; background:transparent!important; }
+#record-options { position:fixed; z-index:105; padding:5px; border:1px solid var(--admin-border); border-radius:12px; background:var(--admin-surface); box-shadow:0 8px 24px #100c0a20; max-height:70vh; overflow:auto; }
+#record-options button { display:block; padding:10px 14px; width:100%; text-align:left; background:transparent; color:var(--admin-text); border:0; border-radius:7px; font:500 14px var(--font-b); }
+#record-options button:hover,#record-options button:focus {background:#df321510;color:var(--admin-accent)}
+html body #app .table-card:not(.is-phone-records) .table-scroll .record-key,
+html body #app .di-proof-panel .table-scroll tr>:first-child:not([colspan]) {position:sticky!important;left:0;z-index:1;background:white!important}
+html body.dark-mode #app .table-card:not(.is-phone-records) .table-scroll .record-key, html body.dark-mode #app .di-proof-panel .table-scroll tr>:first-child:not([colspan]) {background:#25211e!important}
+@media(max-width:620px){html body #app .di-proof-panel .table-scroll tr>:first-child:not([colspan]){position:static!important}}
+html body #app .table-card[data-table-kind="charities"] .table-scroll .table-short-value { max-width:155px!important; }
+html body #app .table-card[data-table-kind="contributions"] .table-scroll .di-compact-user { max-width:178px!important; }
+html body #app .table-card[data-table-kind="charities"] .table-scroll td,html body #app .table-card[data-table-kind="contributions"] .table-scroll td { padding-inline:6px!important; }
+
+/* Keep all documented fields available at every width. */
+html body #app .table-card[data-table-kind="users"] .table-scroll table {
+  display:table!important; width:100%!important; min-width:1080px!important;
+}
+html body #app .table-card[data-table-kind="users"] .table-scroll thead { display:table-header-group!important; }
+html body #app .table-card[data-table-kind="users"] .table-scroll tbody { display:table-row-group!important; }
+html body #app .table-card[data-table-kind="users"] .table-scroll tr { display:table-row!important; }
+html body #app .table-card[data-table-kind="users"] .table-scroll th,
+html body #app .table-card[data-table-kind="users"] .table-scroll td {
+  display:table-cell!important; width:auto!important; padding:11px 8px!important;
+  white-space:nowrap!important; text-align:left!important;
+}
+html body #app .table-card[data-table-kind="users"] .table-scroll td::before {content:none!important;display:none!important;}
+html body #app .table-card[data-table-kind="users"] .table-scroll .pinned-action {position:sticky!important;right:0!important;left:auto!important;background:#fff!important;}
+html body.dark-mode #app .table-card[data-table-kind="users"] .table-scroll .pinned-action {background:#25211e!important;}
+html body #app .table-card[data-table-kind="users"] .table-scroll tr[hidden] {display:none!important;}
+
+html body #app .table-scroll .fixed-start {
+ position:sticky!important; left:0!important; z-index:1; background:white!important;
+ box-shadow:1px 0 var(--admin-border);
+}
+html body #app .table-scroll th.fixed-start {background:#f8f8f8!important}
+html body.dark-mode #app .table-scroll .fixed-start {background:#25211e!important}
+html body #app .table-card[data-table-kind="users"] .table-scroll tr>.pinned-action {
+ width:1%!important; padding-inline:8px!important; text-align:center!important;
+}
+html body #app .table-card[data-table-kind="users"] .table-scroll .di-compact-actions {margin:auto!important;gap:4px!important}
+
+/* Allow natural column widths inside the existing scroll regions. */
+html body #app .table-card[data-table-kind="users"] .table-scroll table {min-width:1240px!important}
+html body #app .table-card[data-table-kind="users"] .table-scroll tr>:not(.pinned-action) {padding:13px 15px!important}
+html body #app .table-card[data-table-kind="contributions"] .table-scroll tr>td,
+html body #app .table-card[data-table-kind="contributions"] .table-scroll tr>th {padding:9px 12px!important}
+html body #app .table-card[data-table-kind="contributions"] .table-scroll tr>td .di-compact-user,
+html body #app .table-card[data-table-kind="contributions"] .table-scroll tr>td small {
+ max-width:none!important; white-space:nowrap!important; line-height:1.35!important; margin:0!important;
+}
+html body #app .table-card[data-table-kind="contributions"] .table-scroll tr>td small {display:block!important; margin-top:3px!important}
+.dotis-list-search {display:flex;align-items:end;gap:12px;padding:12px 24px;flex-wrap:wrap}
+.dotis-list-search label {display:grid;gap:5px;font:600 14px/1.4 var(--font-b);color:var(--admin-text);width:min(100%,340px)}
+.dotis-list-search input {width:100%;height:40px;border:1px solid var(--admin-border);border-radius:10px;padding:0 12px;background:var(--admin-surface);color:var(--admin-text);font:400 15px var(--font-b)}
+.dotis-list-search input:focus-visible {outline:2px solid var(--admin-accent);outline-offset:2px}
+.dotis-search-count {font:400 14px var(--font-b);color:var(--admin-muted);padding-bottom:8px}
+.search-excluded {display:none!important}
+
+/* Keep proof and evidence searches inside their own card headers. */
+html body #app .dotis-list-search.dotis-ops-search {
+  padding-left:0!important;
+  padding-right:0!important;
+  margin-left:0!important;
+}
+/* The Action Center search starts flush with its tabs and queue. */
+html body #app .di-ops-page > .dotis-list-search.dotis-ops-search {
+  padding:0!important;
+  margin:14px 0 16px!important;
+  width:100%;
+  box-sizing:border-box;
+}
+html body #app .card-head.has-inline-search {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(160px,240px) auto!important;
+  align-items:center!important;
+  justify-content:initial!important;
+  column-gap:12px!important;
+}
+html body #app .card-head.has-inline-search>.card-title {grid-column:1;grid-row:1;min-width:0}
+html body #app .card-head.has-inline-search>:is(.card-note,.card-tag) {grid-column:3;grid-row:1;white-space:nowrap}
+html body #app .card-head.has-inline-search>.dotis-list-search {
+  grid-column:2;
+  grid-row:1;
+  width:100%;
+  min-width:0;
+  padding:0!important;
+  margin:0!important;
+  align-items:center;
+  flex-wrap:nowrap;
+}
+html body #app .card-head.has-inline-search>.dotis-list-search input {
+  display:block;
+  width:100%;
+  min-width:0;
+  height:36px;
+  box-sizing:border-box;
+}
+html body #app .card-head.has-inline-search .dotis-search-count {padding:0;white-space:nowrap}
+@media(max-width:760px){
+  html body #app .card-head.has-inline-search {grid-template-columns:minmax(0,1fr) auto!important;row-gap:9px!important}
+  html body #app .card-head.has-inline-search>:is(.card-note,.card-tag) {grid-column:2;grid-row:1}
+  html body #app .card-head.has-inline-search>.dotis-list-search {grid-column:1/-1;grid-row:2}
+}
