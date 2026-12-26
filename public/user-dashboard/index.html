@@ -2210,7 +2210,9 @@ function closeCampaignReport() {
 }
 function renderProofReqs(){
   var el=document.getElementById('req-status-list');if(!el)return;
-  el.innerHTML=PROOF_REQS.map(function(r){var done=/complete|verified/i.test(r.status),badge=done?'badge-green':'badge-amber';return '<div class="proof-item"><div style="flex:1"><div class="proof-name" style="margin-bottom:3px">'+escapeHTML(r.ref)+'</div><div class="proof-desc">'+escapeHTML(r.name)+' &middot; Requested '+escapeHTML(r.date)+(r.message?' &middot; '+escapeHTML(r.message):'')+'</div></div><span class="badge '+badge+'">'+escapeHTML(String(r.status||'').replace(/\b[a-z]/g,function(letter){return letter.toUpperCase();}))+'</span></div>';}).join('') || '<div class="empty-state">No proof requests yet. Requests will appear here.</div>';
+  var query=(document.getElementById('donation-search')&&document.getElementById('donation-search').value||'').trim().toLocaleLowerCase();
+  var requests=PROOF_REQS.filter(function(r){return !window.matchesDonationSearch||window.matchesDonationSearch(r,query);});
+  el.innerHTML=requests.map(function(r){var done=/complete|verified/i.test(r.status),badge=done?'badge-green':'badge-amber';return '<div class="proof-item"><div style="flex:1"><div class="proof-name" style="margin-bottom:3px">'+escapeHTML(r.ref)+'</div><div class="proof-desc">'+escapeHTML(r.name)+' &middot; Requested '+escapeHTML(r.date)+(r.message?' &middot; '+escapeHTML(r.message):'')+'</div></div><span class="badge '+badge+'">'+escapeHTML(String(r.status||'').replace(/\b[a-z]/g,function(letter){return letter.toUpperCase();}))+'</span></div>';}).join('') || (query?'<div class="empty-state" role="status">No proof requests match your search.</div>':'<div class="empty-state">No proof requests yet. Requests will appear here.</div>');
 }
 function escapeHTML(value){return String(value==null?'':value).replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];});}
 

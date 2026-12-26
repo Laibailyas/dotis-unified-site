@@ -20,10 +20,37 @@
     if(d.proof && !d.proofFile){d.proofFile='assets/dotis-demo-proof-'+d.ref+'.pdf';d.proofDemo=true;}
   });
 
+  function donationCampaign(donation) {
+    const items = typeof dotisState !== 'undefined' ? dotisState?.items : [];
+    const item = items?.find(record => record.id === donation.item);
+    return item?.kind === 'campaign' ? item.name : '';
+  }
+
+  function matchesDonationSearch(record, query) {
+    if (!query) return true;
+    const donation = (window.DONATIONS || []).find(item =>
+      String(item.ref).toLowerCase() === String(record.ref).toLowerCase()
+    ) || record;
+    return [record.ref, record.name, donation.name, donationCampaign(donation)]
+      .filter(Boolean)
+      .some(value => String(value).toLocaleLowerCase().includes(query));
+  }
+  window.matchesDonationSearch = matchesDonationSearch;
+
+  function donationSearchQuery() {
+    return (document.getElementById('donation-search')?.value || '').trim().toLocaleLowerCase();
+  }
+
   function renderDonationHistory() {
     const host = document.getElementById('history-list');
     if (!host || !Array.isArray(window.DONATIONS)) return;
-    host.innerHTML = DONATIONS.map(donation => {
+    const query = donationSearchQuery();
+    const donations = DONATIONS.filter(donation => matchesDonationSearch(donation, query));
+    if (!donations.length) {
+      host.innerHTML = '<p class="dotis-search-empty" role="status">'+(query ? 'No donation records match your search. Try another term or clear the search.' : 'No donation records are available yet.')+'</p>';
+      return;
+    }
+    host.innerHTML = donations.map(donation => {
       const hasFile = !!donation.proof;
       const pending = (window.PROOF_REQS || []).some(item => String(item.ref).toLowerCase() === String(donation.ref).toLowerCase() && !/complete|verified/i.test(item.status));
       const text = donation.proofDemo ? 'Illustrative proof available' : donation.proof ? 'Proof available' : 'Proof is not available yet';
@@ -38,6 +65,28 @@
     }).join('');
   }
   window.renderHistory = renderDonationHistory;
+
+  function installDonationSearch() {
+    const page = document.getElementById('page-history');
+    if (!page || document.getElementById('donation-search')) return;
+    const head = page.querySelector('.pg-head');
+    if (!head) return;
+    head.insertAdjacentHTML('afterend', '<div class="dotis-search-control dotis-history-search"><label for="donation-search">Search donations &amp; proof</label><div class="dotis-search-input"><input id="donation-search" type="search" autocomplete="off" aria-controls="history-list req-status-list" placeholder="Reference, charity, or campaign"><button type="button" class="dotis-search-clear" aria-label="Clear donation search" hidden>Clear</button></div></div>');
+    const search = document.getElementById('donation-search');
+    const clear = search.parentElement.querySelector('.dotis-search-clear');
+    search.addEventListener('input', () => {
+      clear.hidden = !search.value;
+      renderDonationHistory();
+      if (typeof window.renderProofReqs === 'function') window.renderProofReqs();
+    });
+    clear.addEventListener('click', () => {
+      search.value = '';
+      clear.hidden = true;
+      renderDonationHistory();
+      if (typeof window.renderProofReqs === 'function') window.renderProofReqs();
+      search.focus();
+    });
+  }
 
   function selectedRecipientNames() {
     const keys = read(KEY.recipients, ['charity:Animal Rescue PK']);
@@ -288,7 +337,7 @@
   function install() {
     installStyles();
     installProfileEmail();wrapContactSave();installProfileSubmissions();renderFallbackSettings();
-    renderDonationHistory();syncCurrentRecipients();
+    installDonationSearch();renderDonationHistory();syncCurrentRecipients();
     const identifierInput=document.getElementById('key-in');
     if(identifierInput&&!document.getElementById('dotis-recover-identifier')){
       const actions=document.querySelector('.dotis-login-key-actions');
