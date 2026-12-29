@@ -1,0 +1,34 @@
+/* Readable interface text, with Anton retained for headings. */
+html body :is(#app,#login-screen,#modal-root) :is(.f-label,.eyebrow,.login-stamp,.nav-group-label,.nav-section-label,.badge,.role-pill,.page-kicker,.card-note,.table-foot,.filter-label,.di-required-label,.di-reset-hint,.di-impact-controls label,.di-proof-count,.di-waiting-pill,.di-priority,.di-review-queue-head,.di-action-list-head,.di-admin-auth-link,.di-user-state-dot),
+html body #app :is(th,button,select,input,textarea):not(.nav-link):not(.icon-btn) {
+  font-family:"DM Sans",system-ui,sans-serif!important;
+  font-size:14px!important; letter-spacing:normal!important;
+}
+html body #app :is(td,th,.cell-sub,.di-cell-sub,.di-review-queue-main>p,.di-action-row p) {font-family:"DM Sans",system-ui,sans-serif!important;font-size:14px!important;letter-spacing:normal!important;line-height:1.45!important}
+html body #app :is(td.mono,.mono) {font-family:var(--font-b)!important;font-size:14px!important;letter-spacing:normal!important}
+html body #login-screen {grid-template-columns:minmax(0,500px)!important;justify-content:center!important}
+html body #login-screen .login-story {display:none!important}
+html body #app .di-user-state-dot {display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;width:auto!important;min-width:0!important;height:auto!important;padding:0!important;border-radius:0!important;white-space:nowrap!important;color:var(--ink-70)!important;font-weight:500!important;margin:0!important}
+html body #app .di-user-state-dot.is-green i {background:#438263!important}
+html body #app .di-user-state-dot.is-red i {background:#d94b3d!important}
+html body #app .di-user-state-dot.is-amber i {background:#b88319!important}
+html body #app .di-user-state-dot.is-gray i {background:#918d85!important}
+html body #app .di-users-page :is(td,th) {padding:10px 6px!important;overflow-wrap:anywhere!important}
+html body #app .di-proof-panel .table-card,html body #app .di-proof-panel .table-scroll {border-radius:0!important;border:0!important}
+.review-analytics {margin:24px 0;display:grid;gap:15px}
+.review-analytics-heading h2,.review-analytics-card h2 {font-family:var(--font-d);font-weight:400;line-height:1.1;color:var(--ink)}
+.review-analytics-heading h2 {font-size:27px}
+.review-analytics-heading p,.review-analytics-card p {font:400 14px/1.5 "DM Sans",system-ui,sans-serif;color:var(--ink-50);margin-top:5px}
+.review-analytics-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.review-analytics-card {min-width:0;border:1px solid var(--border);border-radius:18px;background:var(--surface);padding:20px}
+.review-analytics-card h2 {font-size:21px}
+.review-analytics-list {display:grid;gap:13px;margin-top:17px}
+.review-analytics-row>div {display:flex;justify-content:space-between;gap:12px;font-size:14px;align-items:baseline}
+.review-analytics-row strong {white-space:nowrap;font-weight:600}
+.review-analytics-track {display:block;height:5px;background:var(--border);border-radius:10px;margin-top:5px;overflow:hidden}
+.review-analytics-track i {display:block;height:100%;background:var(--flare);border-radius:10px}
+.review-analytics-table {overflow:auto;margin-top:12px}
+.review-analytics-table table {width:100%;border-collapse:collapse;font-size:14px}
+.review-analytics-table :is(th,td) {text-align:left;padding:9px 5px;border-bottom:1px solid var(--border);font:400 14px/1.4 "DM Sans",system-ui,sans-serif!important}
+.review-analytics-table th {font-weight:600!important}
+@media(max-width:850px){.review-analytics-grid{grid-template-columns:1fr}}

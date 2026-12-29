@@ -1,0 +1,14 @@
+.google-account-panel{display:grid;gap:9px;padding:16px 20px;border-bottom:1px solid var(--border);color:var(--ink-70);font-size:14px;line-height:1.5}
+.google-account-panel>strong{color:var(--ink);font-size:15px}
+.google-account-content{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-width:0}
+.google-account-email{min-width:0;overflow-wrap:anywhere;color:var(--leaf)}
+.google-disconnect{padding:7px 0;color:var(--flare);font:600 14px var(--font-b);text-align:left}
+.google-disconnect:hover{text-decoration:underline;text-underline-offset:3px}
+.google-connect-button{min-height:42px}
+#dateZone{max-width:100%!important;min-width:0}
+#dateExample{display:block;box-sizing:border-box;width:100%;min-height:44px;margin:0;padding:10px 20px 16px;border-top:1px solid var(--border);color:var(--ink-50);font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+html body .campaign-share.unavailable{box-sizing:border-box;width:100%;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+html body .chart-shell.is-empty canvas{display:none!important}
+html body .overview-chart-fallback.is-empty{display:grid;place-items:center;padding:18px;color:var(--ink-30);font:500 14px/1.5 var(--font-b);text-align:center}
+html body .chart-shell.is-empty .chart-fallback{display:grid!important;z-index:2}
+@media(max-width:540px){.google-account-content{align-items:flex-start;flex-direction:column}.google-connect-button{max-width:100%;overflow:hidden}#dateZone{max-width:62%!important;min-width:130px}#dateExample{padding:10px 16px 16px}}

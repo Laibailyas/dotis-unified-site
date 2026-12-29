@@ -1,0 +1,61 @@
+{
+  "userIds": [
+    "USR-1042",
+    "USR-1041",
+    "USR-1038",
+    "USR-1035",
+    "USR-1029",
+    "USR-1025",
+    "USR-1019",
+    "USR-1011",
+    "DOT-REVIEW"
+  ],
+  "recordNames": [
+    "Animal Rescue PK",
+    "Global Food Network",
+    "Hope Bridge",
+    "Wildlife Corridor",
+    "Community Kitchen",
+    "Green Paws Foundation",
+    "RiverAid Collective",
+    "Desert Wells",
+    "Bright Steps Trust",
+    "Ocean Neighbours",
+    "Green Paws First Shelter",
+    "Meals for Every Neighbour",
+    "Safe Homes After Floods",
+    "School Kits for Kisumu",
+    "Animal Rescue Drive 2026",
+    "Back to School Kenya",
+    "Community Meals This Winter",
+    "Wildlife Corridor Appeal",
+    "Flood Relief Fund",
+    "Clean Plate Initiative",
+    "Flood Response Appeal"
+  ],
+  "recordRefs": [
+    "CH-201",
+    "CH-198",
+    "CH-193",
+    "CH-185",
+    "CH-180",
+    "CS-024",
+    "CS-023",
+    "CH-174",
+    "CS-021",
+    "CS-019",
+    "CA-018",
+    "CA-016",
+    "CA-014",
+    "CA-011",
+    "CP-082",
+    "CP-078",
+    "CP-073",
+    "CP-061",
+    "CA-015"
+  ],
+  "qaRecordNames": [
+    "TEST QA 29 Dec - please ignore",
+    "TEST QA 29 Dec – please ignore"
+  ]
+}

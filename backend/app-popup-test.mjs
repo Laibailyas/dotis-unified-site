@@ -1,0 +1,16 @@
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+import assert from 'node:assert/strict';
+const html=readFileSync('public/admin-dashboard/index.html','utf8');
+assert(!html.includes('function installCampaignSelectionPanel'));
+assert(!html.includes('function renderCampaignSelection'));
+const select=html.slice(html.indexOf('function selectCampaign('),html.indexOf('function updateNavCounts('));
+const report=html.slice(html.indexOf('function openCampaignReport('),html.indexOf('function mountCampaignReportChart('));
+const dispatch=html.slice(html.indexOf('function openRecordFromRow('),html.indexOf('function bindRecordRows('));
+const campaign={id:'CP-001',name:'Campaign QA',charity:'Charity QA',status:'Active',target:2500,raised:0,participants:0,start:'Today'};
+let opened;
+const context={currentPage:'campaigns',D:{campaigns:[campaign],contributions:[],charities:[{name:'Charity QA'}]},icons:{download:''},fmt:String,esc:String,safeExternalUrl:()=>'',openModal:(...a)=>opened=a};
+runInNewContext(select+report+dispatch+'\nopenRecordFromRow({dataset:{openRecord:"campaign",recordId:"CP-001"}})',context);
+assert.equal(opened[0],'Campaign QA · report');
+assert.equal(opened[2],true);assert.match(opened[1],/Linked contributions/);assert.match(opened[1],/Export CSV/);
+console.log('PASS: campaign record routes to existing full modal, no selection panel initialization.');
