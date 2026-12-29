@@ -46,7 +46,7 @@ export function SubmitBand() {
               <ArrowUpRight className="rise-label h-4 w-4 transition-colors duration-500 group-hover:text-ink" />
             </button>
             <a
-              href="/download-preview/index.html"
+              href="/download/index.html"
               data-cursor-hover
               className="rise-button group inline-flex items-center justify-center gap-2 rounded-full border border-paper/25 px-7 py-3.5 text-sm font-medium text-paper sm:text-base"
             >

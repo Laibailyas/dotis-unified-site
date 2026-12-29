@@ -101,7 +101,7 @@ export function FinalCta() {
           className="mt-6 flex flex-row items-center justify-center gap-2 sm:gap-4"
         >
           <a
-            href="/download-preview/index.html"
+            href="/download/index.html"
             data-cursor-hover
             className="rise-button group inline-flex whitespace-nowrap items-center gap-1.5 rounded-full border border-ink/15 bg-ink px-3 py-3 text-xs font-medium text-paper transition-transform duration-300 hover:scale-[1.03] sm:gap-3 sm:px-8 sm:py-3.5 sm:text-base md:text-lg"
           >

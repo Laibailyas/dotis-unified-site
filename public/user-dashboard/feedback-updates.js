@@ -674,7 +674,7 @@
           <div class="dotis-public-actions">
             <button class="dotis-public-primary" type="button" onclick="prepareCampaignJoin('${slugText}')">Contribute</button>
             <button class="dotis-public-secondary" type="button" onclick="shareCampaignLink('${slugText}')">Share campaign</button>
-            <a class="dotis-public-secondary" href="/download-preview/index.html">View Dotis preview</a>
+            <a class="dotis-public-secondary" href="/download/index.html">Install Dotis</a>
           </div>
         </div>
       </article>

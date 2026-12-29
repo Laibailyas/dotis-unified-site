@@ -126,7 +126,7 @@ export function InstallSun({ anchorRef }: { anchorRef: RefObject<HTMLElement | n
 
   return (
     <motion.a
-      href="/download-preview/index.html"
+      href="/download/index.html"
       data-cursor-hover
       aria-label="Install Dotis"
       className="install-sun fixed left-0 top-0 block text-flare"

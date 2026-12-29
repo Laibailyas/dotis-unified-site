@@ -1286,7 +1286,7 @@ async function showCampaign(id) {
         i.id +
         '">Contribute</a>' +
         btn("copy", "Share campaign", i.id) +
-        '<a target="_top" href="/download-preview/index.html">View Dotis preview</a>',
+        '<a target="_top" href="/download/index.html">Install Dotis</a>',
     ) +
     "</section></div>";
 }

@@ -190,7 +190,7 @@ export function ChooseCause() {
                             ))}
                           </div>
                           <a
-                            href="/download-preview/index.html"
+                            href="/download/index.html"
                             data-cursor-hover
                             className="rise-button group pointer-events-auto mt-5 inline-flex items-center gap-2 rounded-full border border-paper/30 px-5 py-2.5 text-sm font-medium text-paper transition-transform duration-300 hover:scale-[1.03]"
                           >

@@ -330,6 +330,7 @@ export default {
   "Share campaign": "Kampagne teilen",
   "Share this campaign with your community.": "Teile diese Kampagne mit deiner Community.",
   "View Dotis preview": "Dotis-Vorschau ansehen",
+  "Install Dotis": "Dotis installieren",
   "Campaign details": "Kampagnendetails",
   "What this campaign supports": "Wofür diese Kampagne sich einsetzt",
   "Verified charity": "Verifizierte Organisation",

@@ -102,7 +102,7 @@ export function Hero() {
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.9, ease }} className="mt-6 flex flex-col items-center gap-3 sm:mt-9 sm:flex-row sm:justify-center sm:gap-4">
-            <a href="/download-preview/index.html" data-cursor-hover className="download-button group inline-flex items-center gap-3 overflow-hidden rounded-full bg-ink py-3.5 pl-7 pr-4 text-base font-medium text-paper sm:gap-4 sm:py-4 sm:pl-9 sm:text-lg">
+            <a href="/download/index.html" data-cursor-hover className="download-button group inline-flex items-center gap-3 overflow-hidden rounded-full bg-ink py-3.5 pl-7 pr-4 text-base font-medium text-paper sm:gap-4 sm:py-4 sm:pl-9 sm:text-lg">
               <span aria-hidden className="download-fill" />
               <motion.span style={{ x: labelShift }} className="relative z-10">
                 Install Dotis
