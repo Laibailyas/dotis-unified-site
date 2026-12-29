@@ -138,6 +138,7 @@ input, select, textarea { font-family: var(--font-b); }
 .sb-status { margin: 12px 18px 0; display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: var(--r); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.07); }
 .sb-status-dot { width: 8px; height: 8px; border-radius: 50%; background: #74C17B; flex-shrink: 0; position: relative; }
 .sb-status-dot.not-sharing,.sharing-pulse.not-sharing { background:#9a929a; }
+.sb-status-dot.sharing-waiting,.sharing-pulse.sharing-waiting { background:#d5a04d; }
 .sb-status-dot.not-sharing::after,.sharing-pulse.not-sharing::after { display:none; }
 .sb-status-dot::after { content: ''; position: absolute; inset: -4px; border: 1px solid rgba(116,193,123,.7); border-radius: 50%; animation: share-pulse 1.8s ease-out infinite; }
 @keyframes share-pulse { 0% { transform: scale(.55); opacity: .85; } 100% { transform: scale(1.8); opacity: 0; } }
@@ -1380,14 +1381,14 @@ function mount(data) {
   document.getElementById('tb-breadcrumb').textContent=LABELS.overview;
   var d = data.devices || {}, b = data.balance || {};
   S.devicesConnected = Math.max(0, Number(d.connected) || 0);
-  var on = !!dotisState?.devices?.some(d=>!d.revoked&&!d.paused&&d.allowed&&d.sharing);
+  var sharingDevices = dotisState?.devices || [];
   var pointBalance = Number(b.points !== undefined ? b.points : b.amount) || 0;
   function fmt(n) { return new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(n) || 0) + ' pts'; }
 
   document.getElementById('sb-name').textContent  = 'Dotis member';
   document.getElementById('pr-id').textContent    = u.id || '—';
 
-  setStatus(on);
+  setStatus(sharingDevices);
   document.getElementById('s-bal').textContent   = fmt(pointBalance);
   var bandwidthNote=document.getElementById('overview-bandwidth');
   if(bandwidthNote)bandwidthNote.textContent=(dotisState.trend.filter(d=>String(d.day).startsWith(new Date().toISOString().slice(0,7))).reduce((n,d)=>n+Number(d.bytes||0),0)/1e9).toFixed(2)+' GB';
@@ -2316,13 +2317,60 @@ function drawCharts(balance) {
 }
 
 // ── INTERACTIONS ──
-function setStatus(on) {
-  var dot  = document.getElementById('sb-dot');
-  var stxt = document.getElementById('sb-stxt');
-  if(dot) {dot.className='sb-status-dot';dot.classList.toggle('not-sharing',!on);}
-  if(stxt) stxt.textContent=on?'Sharing':'Paused';
-  const sharing=document.querySelector('.sharing-indicator');
-  if(sharing){sharing.innerHTML='<span class="sharing-pulse'+(on?'':' not-sharing')+'"></span>'+(on?'Sharing':'Paused');}
+function getSharingStatus(devices) {
+  const active = (devices || []).filter(d => !d.revoked);
+  const permitted = active.filter(d => d.allowed && !d.paused);
+  if (permitted.some(d => d.sharing)) return {active:true, waiting:false, short:'Sharing', detail:'Sharing'};
+  if (permitted.length) return {active:false, waiting:true, short:'Permission enabled', detail:'Permission enabled · waiting for activity'};
+  if (active.some(d => d.paused)) return {active:false, waiting:false, short:'Paused by admin', detail:'Paused by admin'};
+  return {active:false, waiting:false, short:'Paused', detail:'Paused'};
+}
+function setStatus(devices) {
+  const state = getSharingStatus(devices);
+  const dot = document.getElementById('sb-dot');
+  const stxt = document.getElementById('sb-stxt');
+  if (dot) {
+    dot.className = 'sb-status-dot';
+    dot.classList.toggle('not-sharing', !state.active);
+    dot.classList.toggle('sharing-waiting', state.waiting);
+  }
+  if (stxt && stxt.dataset.sharingStatus !== state.short) {
+    stxt.dataset.sharingStatus = state.short;
+    stxt.textContent = state.short;
+  }
+  const sharing = document.querySelector('.sharing-indicator');
+  if (sharing && sharing.dataset.sharingStatus !== state.detail) {
+    sharing.dataset.sharingStatus = state.detail;
+    sharing.innerHTML = '<span class="sharing-pulse' + (state.active ? '' : ' not-sharing') + (state.waiting ? ' sharing-waiting' : '') + '"></span>' + state.detail;
+  }
+}
+// Refresh the permission/activity indicator when the user returns to the dashboard.
+// Use the existing authorized state endpoint, without remounting the dashboard.
+let sharingRefreshBusy = false, lastSharingRefresh = 0;
+async function refreshSharingStatus() {
+  if (document.hidden || !dotisState?.uid || sharingRefreshBusy || Date.now() - lastSharingRefresh < 1500) return;
+  if (document.getElementById('app')?.style.display !== 'block') return;
+  const uid = dotisState.uid;
+  sharingRefreshBusy = true;
+  lastSharingRefresh = Date.now();
+  try {
+    const state = await dotisCall('state');
+    if (state.uid === uid && dotisState?.uid === uid && !state.admin) {
+      setStatus(state.devices || []);
+    }
+  } catch (_) {
+    // Retain the last confirmed status if the connection temporarily fails.
+  } finally {
+    sharingRefreshBusy = false;
+  }
+}
+window.addEventListener('focus', refreshSharingStatus);
+document.addEventListener('visibilitychange', refreshSharingStatus);
+if (window.parent !== window) {
+  try {
+    window.parent.addEventListener('focus', refreshSharingStatus);
+    window.addEventListener('pagehide', () => window.parent.removeEventListener('focus', refreshSharingStatus), {once:true});
+  } catch (_) { /* Cross-origin embedding: use local focus and reload. */ }
 }
 function updateBWsub() {
   var el = document.getElementById('bw-sub');
