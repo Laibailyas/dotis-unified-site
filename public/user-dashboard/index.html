@@ -1433,7 +1433,7 @@ function mount(data) {
   document.getElementById('kh-proof-count').textContent = proofCount;
   updateRecentPointsSummary();
 
-  S.bw = on; S._bal = pointBalance;
+  S.bw = getSharingStatus(sharingDevices).active; S._bal = pointBalance;
   updateBWsub();
   bindChartLifecycle();
 
